@@ -8249,7 +8249,7 @@
     "lng": -73.9712,
     "locationName": "The Hugh",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317144321/",
-    "rsvpCount": 11,
+    "rsvpCount": 13,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/d/3/f/d/highres_536814269.jpeg",
@@ -8347,6 +8347,22 @@
         "guestsCount": 0,
         "bio": "I love to read, dancing and baking\u2026",
         "city": "Bronx"
+      },
+      {
+        "name": "William Yeung",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/d/3/f/highres_326692543.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn, NY"
+      },
+      {
+        "name": "Paula Estrada",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/9/4/9/highres_308563337.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "id": 175
@@ -8373,7 +8389,7 @@
     "lng": -73.9712,
     "locationName": "The Hugh",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317144334/",
-    "rsvpCount": 36,
+    "rsvpCount": 39,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/d/2/9/a/highres_536813914.jpeg",
@@ -8663,21 +8679,45 @@
         "city": "New York"
       },
       {
-        "name": "sandhya siva",
-        "photo": "https://secure.meetupstatic.com/photos/member/4/e/7/7/highres_319640087.jpeg",
-        "isHost": false,
-        "isFirstEvent": false,
-        "guestsCount": 0,
-        "bio": "Hello everyone, i live in VA with my fiance, i realized i don't have a big social circle, hence i wanted to meet some nice people with whom i share the same interests and make some new friends",
-        "city": "Jersey City"
-      },
-      {
         "name": "Ethan Jacoby",
         "photo": "https://secure.meetupstatic.com/photos/member/9/6/b/8/highres_261878584.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
+      },
+      {
+        "name": "Angela Ochieng",
+        "photo": "https://secure.meetupstatic.com/photos/member/e/5/0/highres_326523664.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Creating fitness experiences that bring people together. \u2728",
+        "city": "New York, NY"
+      },
+      {
+        "name": "William Yeung",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/d/3/f/highres_326692543.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn, NY"
+      },
+      {
+        "name": "KC",
+        "photo": "https://secure.meetupstatic.com/photos/member/3/8/e/7/highres_280274567.jpeg",
+        "isHost": false,
+        "isFirstEvent": true,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Paula Estrada",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/9/4/9/highres_308563337.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "id": 176
@@ -11208,7 +11248,7 @@
     "lng": -73.9855,
     "locationName": "The Norwegian Seamen's Church in New York",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317470150/",
-    "rsvpCount": 22,
+    "rsvpCount": 21,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/1/7/6/0/highres_537185984.jpeg",
@@ -11295,14 +11335,6 @@
         "city": "New York"
       },
       {
-        "name": "Monisha Datta Trisha",
-        "photo": "https://secure.meetupstatic.com/photos/member/e/2/4/2/highres_324717922.jpeg",
-        "isHost": false,
-        "isFirstEvent": false,
-        "guestsCount": 0,
-        "city": "New York"
-      },
-      {
         "name": "Tejas",
         "photo": "https://secure.meetupstatic.com/photos/member/3/9/c/3/highres_260774787.jpeg",
         "isHost": false,
@@ -11369,7 +11401,7 @@
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
-        "city": "New York"
+        "city": "Boston"
       },
       {
         "name": "Mohit Agarwal",
@@ -11607,8 +11639,8 @@
     "lng": -73.9855,
     "locationName": "Danubius Traditional Romanian Restaurant",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516063/",
-    "rsvpCount": 14,
-    "spotsLeft": 6,
+    "rsvpCount": 16,
+    "spotsLeft": 9,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/5/7/highres_537221559.jpeg",
     "thingsToKnow": "The not so fun rule on RSVPs",
@@ -11718,7 +11750,7 @@
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
-        "city": "New York"
+        "city": "Boston"
       },
       {
         "name": "Shells",
@@ -11727,6 +11759,22 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York, NY"
+      },
+      {
+        "name": "Lee",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/1/c/2/highres_122108642.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Huiyi",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/1/9/9/highres_326149561.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
       }
     ],
     "id": 207
@@ -11749,7 +11797,7 @@
     "lng": -73.9855,
     "locationName": "Dyker Heights",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516008/",
-    "rsvpCount": 11,
+    "rsvpCount": 17,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/4/2/highres_537221538.jpeg",
@@ -11843,6 +11891,55 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "Montr\u00e9al"
+      },
+      {
+        "name": "Brett",
+        "photo": "https://secure.meetupstatic.com/photos/member/4/3/c/e/highres_315677358.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Running, hiking, movies (horror and comedies are my favorites), reading, etc\n\nHere to meet people and have a good time",
+        "city": "New York"
+      },
+      {
+        "name": "vikas jain",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/4/6/0/highres_323841600.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Hoboken"
+      },
+      {
+        "name": "Meera",
+        "photo": "https://secure.meetupstatic.com/photos/member/3/f/e/2/highres_326056354.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Akshatha Hegde",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/0/c/highres_325143340.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "shraddha ",
+        "photo": "https://secure.meetupstatic.com/photos/member/f/4/2/highres_326463906.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Maria",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/9/d/f/highres_305967103.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Union, NJ"
       }
     ],
     "id": 208
@@ -11865,7 +11962,7 @@
     "lng": -73.9855,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
-    "rsvpCount": 26,
+    "rsvpCount": 32,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/1/0/5/highres_537221221.jpeg",
@@ -12057,6 +12154,50 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
+      },
+      {
+        "name": "Caroline",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/c/c/0/highres_320831456.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 1,
+        "job": "Education",
+        "city": "New York"
+      },
+      {
+        "name": "vikas jain",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/4/6/0/highres_323841600.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Hoboken"
+      },
+      {
+        "name": "Debbie",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/7/a/4/highres_200966532.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Hi! Moved back to NY after 25 years and looking to make new friends. Love food, wine, art events, and anything unique.",
+        "job": "Technology",
+        "city": "Jamaica, NY"
+      },
+      {
+        "name": "Akshatha Hegde",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/0/c/highres_325143340.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Jonathan Beltran",
+        "photo": "https://secure.meetupstatic.com/photos/member/1/e/b/c/highres_312607868.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Hey there. Looking to make new friends and meet new people from different cultural backgrounds. I appreciate the ethnic diversity of NY and love learning new things about other countries.",
+        "city": "New York"
       }
     ],
     "priceDetail": [
@@ -12082,7 +12223,7 @@
     "lng": -73.9855,
     "locationName": "990 Washington Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515943/",
-    "rsvpCount": 4,
+    "rsvpCount": 5,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/2/4/highres_537221508.jpeg",
@@ -12119,6 +12260,14 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
+      },
+      {
+        "name": "clari.domin",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/9/d/highres_326220669.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Bronx"
       }
     ],
     "priceDetail": [
