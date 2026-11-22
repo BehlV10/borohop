@@ -8249,7 +8249,7 @@
     "lng": -73.9712,
     "locationName": "The Hugh",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317144321/",
-    "rsvpCount": 13,
+    "rsvpCount": 14,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/d/3/f/d/highres_536814269.jpeg",
@@ -8267,14 +8267,6 @@
         "name": "Fouad Yared",
         "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg",
         "isHost": true,
-        "isFirstEvent": false,
-        "guestsCount": 0,
-        "city": "New York"
-      },
-      {
-        "name": "Frances",
-        "photo": "https://secure.meetupstatic.com/photos/member/c/b/5/3/highres_322972051.jpeg",
-        "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
@@ -8332,7 +8324,7 @@
       },
       {
         "name": "Kit",
-        "photo": "https://secure.meetupstatic.com/photos/member/e/8/f/6/highres_326699638.jpeg",
+        "photo": "https://secure.meetupstatic.com/photos/member/1/9/9/9/highres_326706553.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
@@ -8363,6 +8355,22 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York, NY"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn"
+      },
+      {
+        "name": "pratik yagnik",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/e/7/7/highres_307244663.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "id": 175
@@ -8389,7 +8397,7 @@
     "lng": -73.9712,
     "locationName": "The Hugh",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317144334/",
-    "rsvpCount": 39,
+    "rsvpCount": 43,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/d/2/9/a/highres_536813914.jpeg",
@@ -8718,6 +8726,39 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York, NY"
+      },
+      {
+        "name": "Kenny Vertone",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/a/3/f/highres_310415391.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Newark"
+      },
+      {
+        "name": "Sam",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/9/1/2/highres_326691474.jpeg",
+        "isHost": false,
+        "isFirstEvent": true,
+        "guestsCount": 0,
+        "job": "Business Finance Law",
+        "city": "New York"
+      },
+      {
+        "name": "Yizhou",
+        "photo": "https://secure.meetupstatic.com/photos/member/4/b/5/5/highres_310219285.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Anshika ",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/1/f/5/highres_323809653.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
       }
     ],
     "id": 176
@@ -10550,22 +10591,6 @@
         "city": "New York"
       },
       {
-        "name": "SAM",
-        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg",
-        "isHost": false,
-        "isFirstEvent": false,
-        "guestsCount": 0,
-        "city": "New York, NY"
-      },
-      {
-        "name": "Rhiannon",
-        "photo": "https://secure.meetupstatic.com/photos/member/5/9/0/4/highres_325642788.jpeg",
-        "isHost": false,
-        "isFirstEvent": false,
-        "guestsCount": 0,
-        "city": "Ypsilanti"
-      },
-      {
         "name": "Elena",
         "photo": "https://secure.meetupstatic.com/photos/member/d/5/9/2/highres_326094674.jpeg",
         "isHost": false,
@@ -10671,6 +10696,15 @@
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Meg",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/f/6/d/highres_318028525.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 1,
+        "job": "Technology",
         "city": "New York"
       }
     ],
@@ -11639,8 +11673,8 @@
     "lng": -73.9855,
     "locationName": "Danubius Traditional Romanian Restaurant",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516063/",
-    "rsvpCount": 16,
-    "spotsLeft": 9,
+    "rsvpCount": 17,
+    "spotsLeft": 8,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/5/7/highres_537221559.jpeg",
     "thingsToKnow": "The not so fun rule on RSVPs",
@@ -11771,6 +11805,14 @@
       {
         "name": "Huiyi",
         "photo": "https://secure.meetupstatic.com/photos/member/c/1/9/9/highres_326149561.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Nathan",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/f/3/e/highres_325784862.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
@@ -11962,7 +12004,7 @@
     "lng": -73.9855,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
-    "rsvpCount": 32,
+    "rsvpCount": 35,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/1/0/5/highres_537221221.jpeg",
@@ -12197,6 +12239,31 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "bio": "Hey there. Looking to make new friends and meet new people from different cultural backgrounds. I appreciate the ethnic diversity of NY and love learning new things about other countries.",
+        "city": "New York"
+      },
+      {
+        "name": "SAM",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Nathan",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/f/3/e/highres_325784862.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Meg",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/f/6/d/highres_318028525.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "job": "Technology",
         "city": "New York"
       }
     ],
