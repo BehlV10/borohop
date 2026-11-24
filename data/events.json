@@ -11494,7 +11494,7 @@
     "lng": -73.9855,
     "locationName": "180 Maiden Lane",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317484470/",
-    "rsvpCount": 18,
+    "rsvpCount": 19,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/4/8/b/6/highres_537198614.jpeg",
@@ -11650,6 +11650,15 @@
         "isFirstEvent": true,
         "guestsCount": 0,
         "city": "Brooklyn"
+      },
+      {
+        "name": "sandhya siva",
+        "photo": "https://secure.meetupstatic.com/photos/member/4/e/7/7/highres_319640087.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Hello everyone, i live in VA with my fiance, i realized i don't have a big social circle, hence i wanted to meet some nice people with whom i share the same interests and make some new friends",
+        "city": "Jersey City"
       }
     ],
     "id": 205
@@ -11724,8 +11733,8 @@
     "lng": -73.9855,
     "locationName": "Danubius Traditional Romanian Restaurant",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516063/",
-    "rsvpCount": 22,
-    "spotsLeft": 3,
+    "rsvpCount": 23,
+    "spotsLeft": 2,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/5/7/highres_537221559.jpeg",
     "thingsToKnow": "The not so fun rule on RSVPs",
@@ -11910,6 +11919,14 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
+      },
+      {
+        "name": "Wing L",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/7/0/f/highres_314726383.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "id": 207
@@ -11932,7 +11949,7 @@
     "lng": -73.9855,
     "locationName": "Dyker Heights",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516008/",
-    "rsvpCount": 24,
+    "rsvpCount": 25,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/4/2/highres_537221538.jpeg",
@@ -12133,6 +12150,14 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
+      },
+      {
+        "name": "Ebony",
+        "photo": "https://secure.meetupstatic.com/photos/member/3/a/4/8/highres_268994920.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
       }
     ],
     "id": 208
@@ -12155,7 +12180,7 @@
     "lng": -73.9855,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
-    "rsvpCount": 43,
+    "rsvpCount": 45,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/1/0/5/highres_537221221.jpeg",
@@ -12482,6 +12507,23 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "Boston"
+      },
+      {
+        "name": "Andrei",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/7/9/highres_324354393.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "job": "Technology",
+        "city": "New York"
+      },
+      {
+        "name": "Ebony",
+        "photo": "https://secure.meetupstatic.com/photos/member/3/a/4/8/highres_268994920.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
       }
     ],
     "priceDetail": [
