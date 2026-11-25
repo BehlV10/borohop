@@ -11733,8 +11733,8 @@
     "lng": -73.9855,
     "locationName": "Danubius Traditional Romanian Restaurant",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516063/",
-    "rsvpCount": 23,
-    "spotsLeft": 2,
+    "rsvpCount": 24,
+    "spotsLeft": 1,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/5/7/highres_537221559.jpeg",
     "thingsToKnow": "The not so fun rule on RSVPs",
@@ -11927,6 +11927,14 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York, NY"
+      },
+      {
+        "name": "Lizzy D",
+        "photo": "https://secure.meetupstatic.com/photos/member/f/4/d/highres_271863917.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Bronx"
       }
     ],
     "id": 207
@@ -11949,7 +11957,7 @@
     "lng": -73.9855,
     "locationName": "Dyker Heights",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516008/",
-    "rsvpCount": 25,
+    "rsvpCount": 27,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/4/2/highres_537221538.jpeg",
@@ -12158,6 +12166,22 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York"
+      },
+      {
+        "name": "rebecca green",
+        "photo": "https://secure.meetupstatic.com/photos/member/4/9/f/0/highres_308838928.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Dharmik",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/3/0/highres_322074320.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
       }
     ],
     "id": 208
@@ -12180,7 +12204,7 @@
     "lng": -73.9855,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
-    "rsvpCount": 45,
+    "rsvpCount": 47,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/1/0/5/highres_537221221.jpeg",
@@ -12520,6 +12544,22 @@
       {
         "name": "Ebony",
         "photo": "https://secure.meetupstatic.com/photos/member/3/a/4/8/highres_268994920.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "pratik yagnik",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/e/7/7/highres_307244663.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Dharmik",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/3/0/highres_322074320.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
