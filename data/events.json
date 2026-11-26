@@ -11717,8 +11717,8 @@
     "lng": -73.9855,
     "locationName": "Danubius Traditional Romanian Restaurant",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516063/",
-    "rsvpCount": 26,
-    "spotsLeft": 5,
+    "rsvpCount": 28,
+    "spotsLeft": 3,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/5/7/highres_537221559.jpeg",
     "thingsToKnow": "The not so fun rule on RSVPs",
@@ -11841,7 +11841,7 @@
       },
       {
         "name": "Shells",
-        "photo": "https://secure.meetupstatic.com/photos/member/9/9/0/e/highres_326439182.jpeg",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/9/4/8/highres_326726952.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
@@ -11935,6 +11935,22 @@
         "isFirstEvent": true,
         "guestsCount": 0,
         "city": "Brooklyn"
+      },
+      {
+        "name": "John Hargrove",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/8/0/8/highres_323194824.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York City"
+      },
+      {
+        "name": "Susan V.",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/5/c/8/highres_320181960.jpeg",
+        "isHost": false,
+        "isFirstEvent": true,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "id": 207
@@ -11957,7 +11973,7 @@
     "lng": -73.9855,
     "locationName": "Dyker Heights",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516008/",
-    "rsvpCount": 31,
+    "rsvpCount": 32,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/4/2/highres_537221538.jpeg",
@@ -12111,7 +12127,7 @@
       },
       {
         "name": "Shells",
-        "photo": "https://secure.meetupstatic.com/photos/member/9/9/0/e/highres_326439182.jpeg",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/9/4/8/highres_326726952.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
@@ -12217,6 +12233,15 @@
         "bio": "Friendly, well-read woman who enjoy traveling widely, swimming in the ocean.",
         "job": "Technology",
         "city": "New York"
+      },
+      {
+        "name": "Frederiek",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/4/6/9/highres_326270281.jpeg",
+        "isHost": false,
+        "isFirstEvent": true,
+        "guestsCount": 0,
+        "bio": "Just moved to NYC and would love to get to know people to go to cultural events.",
+        "city": "New York"
       }
     ],
     "id": 208
@@ -12265,7 +12290,7 @@
         "name": "Kristy Li",
         "photo": "https://secure.meetupstatic.com/photos/member/7/4/c/f/highres_324209903.jpeg",
         "isHost": false,
-        "isFirstEvent": true,
+        "isFirstEvent": false,
         "guestsCount": 0,
         "city": "New York, NY"
       },
@@ -12602,7 +12627,7 @@
       },
       {
         "name": "Shells",
-        "photo": "https://secure.meetupstatic.com/photos/member/9/9/0/e/highres_326439182.jpeg",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/9/4/8/highres_326726952.jpeg",
         "isHost": false,
         "isFirstEvent": false,
         "guestsCount": 0,
@@ -12640,7 +12665,7 @@
     "lng": -73.9855,
     "locationName": "990 Washington Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515943/",
-    "rsvpCount": 5,
+    "rsvpCount": 6,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/2/4/highres_537221508.jpeg",
@@ -12685,6 +12710,14 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "Bronx"
+      },
+      {
+        "name": "Akshatha Hegde",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/0/c/highres_325143340.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
       }
     ],
     "priceDetail": [
@@ -12710,7 +12743,7 @@
     "lng": -73.9855,
     "locationName": "Optum Radiology - Bay Ridge",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317585014/",
-    "rsvpCount": 4,
+    "rsvpCount": 7,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/1/0/9/e/highres_537304254.jpeg",
@@ -12748,6 +12781,30 @@
         "guestsCount": 0,
         "job": "Technology",
         "city": "New York"
+      },
+      {
+        "name": "Monisha Datta Trisha",
+        "photo": "https://secure.meetupstatic.com/photos/member/e/2/4/2/highres_324717922.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Steph",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/7/5/e/highres_326095134.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn"
+      },
+      {
+        "name": "SAM",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "id": 211
@@ -12814,5 +12871,303 @@
       "$5"
     ],
     "id": 212
+  },
+  {
+    "name": "Walk dogs with Sean Casey Animal Rescue! \ud83d\udc15",
+    "types": null,
+    "region": "nyc",
+    "borough": "Brooklyn",
+    "neighborhood": "Brooklyn",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-06",
+    "end": null,
+    "startTime": "10:45",
+    "endTime": "12:00",
+    "price": 0,
+    "address": "153 E 3rd St, Brooklyn, NY 11218, USA",
+    "lat": 40.758,
+    "lng": -73.9855,
+    "locationName": "Sean Casey Animal Rescue",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317585327/",
+    "rsvpCount": 15,
+    "spotsLeft": 0,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/1/7/d/7/highres_537306103.jpeg",
+    "thingsToKnow": "Rules on dog walking with Sean Casey:",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg",
+        "isHost": true,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg",
+        "isHost": true,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn"
+      },
+      {
+        "name": "Erzinete",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/3/c/9/highres_320801929.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "NYC"
+      },
+      {
+        "name": "Ben",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/d/0/9/highres_312876105.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Manhattan"
+      },
+      {
+        "name": "Andrei",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/7/9/highres_324354393.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "job": "Technology",
+        "city": "New York"
+      },
+      {
+        "name": "Shells",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/9/4/8/highres_326726952.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Kristy Li",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/4/c/f/highres_324209903.jpeg",
+        "isHost": false,
+        "isFirstEvent": true,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "SAM",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Monisha Datta Trisha",
+        "photo": "https://secure.meetupstatic.com/photos/member/e/2/4/2/highres_324717922.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Rhiannon",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/9/0/4/highres_325642788.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Ypsilanti"
+      },
+      {
+        "name": "Helly K",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/f/3/1/highres_324036657.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Bronxville"
+      },
+      {
+        "name": "Mike",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/3/a/e/highres_256481902.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Sailing, running , entrepeneurs, non-profits, travel",
+        "city": "Brooklyn"
+      },
+      {
+        "name": "Marilyn ",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/5/2/6/highres_326018182.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "ita wi\u013ai",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/b/1/0/highres_139483792.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Paula",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/7/a/6/highres_322375206.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      }
+    ],
+    "id": 213
+  },
+  {
+    "name": "Lunch at Hamilton\u2019s! \ud83d\ude0b",
+    "types": null,
+    "region": "nyc",
+    "borough": "Brooklyn",
+    "neighborhood": "Brooklyn",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-06",
+    "end": null,
+    "startTime": "12:00",
+    "endTime": "13:30",
+    "price": 0,
+    "address": "2826 Fort Hamilton Pkwy, Brooklyn, NY 11218, USA",
+    "lat": 40.758,
+    "lng": -73.9855,
+    "locationName": "Hamilton's",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317588599/",
+    "rsvpCount": 15,
+    "spotsLeft": 0,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/1/7/f/7/highres_537306135.jpeg",
+    "thingsToKnow": "The not so fun rule on RSVPs",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg",
+        "isHost": true,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg",
+        "isHost": true,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn"
+      },
+      {
+        "name": "Erzinete",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/3/c/9/highres_320801929.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "NYC"
+      },
+      {
+        "name": "Ben",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/d/0/9/highres_312876105.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Manhattan"
+      },
+      {
+        "name": "Shells",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/9/4/8/highres_326726952.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Kristy Li",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/4/c/f/highres_324209903.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Huiyi",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/1/9/9/highres_326149561.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Monisha Datta Trisha",
+        "photo": "https://secure.meetupstatic.com/photos/member/e/2/4/2/highres_324717922.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "SAM",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Steph",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/7/5/e/highres_326095134.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Brooklyn"
+      },
+      {
+        "name": "Rhiannon",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/9/0/4/highres_325642788.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Ypsilanti"
+      },
+      {
+        "name": "pratik yagnik",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/e/7/7/highres_307244663.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York, NY"
+      },
+      {
+        "name": "Trevor H.",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/8/8/1/highres_326451329.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Hello! Just moved to Brooklyn and looking to meet people and build a community of friends! Enjoy outdoors, board games, bar trivia, and more.",
+        "city": "Brooklyn"
+      },
+      {
+        "name": "Helly K",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/f/3/1/highres_324036657.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "Bronxville"
+      },
+      {
+        "name": "Mike",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/3/a/e/highres_256481902.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "bio": "Sailing, running , entrepeneurs, non-profits, travel",
+        "city": "Brooklyn"
+      }
+    ],
+    "id": 214
   }
 ]
