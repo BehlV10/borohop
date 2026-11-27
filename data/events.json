@@ -12264,7 +12264,7 @@
     "lng": -73.9855,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
-    "rsvpCount": 49,
+    "rsvpCount": 52,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/1/0/5/highres_537221221.jpeg",
@@ -12640,6 +12640,23 @@
         "isFirstEvent": false,
         "guestsCount": 0,
         "city": "Ypsilanti"
+      },
+      {
+        "name": "Srinidhi C",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/9/3/highres_318714419.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 1,
+        "bio": "New in town",
+        "city": "Folsom"
+      },
+      {
+        "name": "Lupe",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/4/5/d/highres_318209789.jpeg",
+        "isHost": false,
+        "isFirstEvent": true,
+        "guestsCount": 0,
+        "city": "New York, NY"
       }
     ],
     "priceDetail": [
@@ -13169,5 +13186,52 @@
       }
     ],
     "id": 214
+  },
+  {
+    "name": "Let\u2019s play board games!! \ud83c\udf81 Snack City edition! \ud83c\udf6a",
+    "types": null,
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Midtown East",
+    "transitLines": [
+      "6",
+      "E",
+      "M"
+    ],
+    "transitStation": "Lexington Av/51-53 St",
+    "start": "2026-12-13",
+    "end": null,
+    "startTime": "15:00",
+    "endTime": "19:00",
+    "price": 0,
+    "address": "157 E 53rd St, New York, NY 10022, USA",
+    "lat": 40.7578,
+    "lng": -73.9712,
+    "locationName": "The Hugh",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317597947/",
+    "rsvpCount": 2,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/3/5/e/e/highres_537313806.jpeg",
+    "thingsToKnow": "Feel free to message the host with any questions. \ud83d\ude0a",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg",
+        "isHost": true,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      },
+      {
+        "name": "Niket",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/a/0/f/highres_266275823.jpeg",
+        "isHost": false,
+        "isFirstEvent": false,
+        "guestsCount": 0,
+        "city": "New York"
+      }
+    ],
+    "id": 215
   }
 ]
