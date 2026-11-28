@@ -8884,7 +8884,7 @@
     "lng": -73.9855,
     "locationName": "Penn Station",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317213220/",
-    "rsvpCount": 10,
+    "rsvpCount": 9,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/e/2/8/e/highres_536877998.jpeg",
@@ -10199,7 +10199,7 @@
       },
       {
         "name": "Rhiannon",
-        "photo": "https://secure.meetupstatic.com/photos/member/5/9/0/4/highres_325642788.jpeg"
+        "photo": "https://secure.meetupstatic.com/photos/member/8/3/f/f/highres_326733791.jpeg"
       },
       {
         "name": "Jenna",
@@ -10564,7 +10564,7 @@
     "lng": -73.9892,
     "locationName": "Jack Doyle's",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317443078/",
-    "rsvpCount": 3,
+    "rsvpCount": 2,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/8/e/c/e/highres_537156558.jpeg",
@@ -10573,10 +10573,6 @@
       {
         "name": "Prakhar Agrawal",
         "photo": "https://secure.meetupstatic.com/photos/member/8/6/3/1/highres_316594353.jpeg"
-      },
-      {
-        "name": "Niket",
-        "photo": "https://secure.meetupstatic.com/photos/member/d/a/0/f/highres_266275823.jpeg"
       }
     ],
     "id": 206
@@ -10639,14 +10635,14 @@
     "start": "2026-12-05",
     "end": "2026-12-06",
     "startTime": "18:00",
-    "endTime": "19:30",
+    "endTime": "20:00",
     "price": 0,
     "address": "Dyker Heights, Brooklyn, NY, USA",
     "lat": 40.758,
     "lng": -73.9855,
     "locationName": "Dyker Heights",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516008/",
-    "rsvpCount": 34,
+    "rsvpCount": 35,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/4/2/highres_537221538.jpeg",
@@ -10693,7 +10689,7 @@
     "lng": -73.9855,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
-    "rsvpCount": 53,
+    "rsvpCount": 55,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/1/0/5/highres_537221221.jpeg",
@@ -10743,7 +10739,7 @@
     "lng": -73.9855,
     "locationName": "990 Washington Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515943/",
-    "rsvpCount": 6,
+    "rsvpCount": 5,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/2/4/highres_537221508.jpeg",
@@ -10758,16 +10754,16 @@
         "photo": "https://secure.meetupstatic.com/photos/member/5/c/9/a/highres_276203706.jpeg"
       },
       {
-        "name": "Niket",
-        "photo": "https://secure.meetupstatic.com/photos/member/d/a/0/f/highres_266275823.jpeg"
-      },
-      {
         "name": "Kelly Jelly",
         "photo": "https://secure.meetupstatic.com/photos/member/b/5/2/a/highres_315646378.jpeg"
       },
       {
         "name": "clari.domin",
         "photo": "https://secure.meetupstatic.com/photos/member/2/9/d/highres_326220669.jpeg"
+      },
+      {
+        "name": "Akshatha Hegde",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/0/c/highres_325143340.jpeg"
       }
     ],
     "priceDetail": [
@@ -10840,7 +10836,7 @@
     "lng": -73.9855,
     "locationName": "Port Authority Bus Terminal",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317583743/",
-    "rsvpCount": 4,
+    "rsvpCount": 6,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/b/e/e/highres_537303054.jpeg",
@@ -10861,6 +10857,10 @@
       {
         "name": "Andrei",
         "photo": "https://secure.meetupstatic.com/photos/member/d/4/7/9/highres_324354393.jpeg"
+      },
+      {
+        "name": "mahantyash7",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/a/5/c/highres_326731324.jpeg"
       }
     ],
     "priceDetail": [
@@ -10984,7 +10984,7 @@
     "lng": -73.9712,
     "locationName": "The Hugh",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317597947/",
-    "rsvpCount": 2,
+    "rsvpCount": 4,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/3/5/e/e/highres_537313806.jpeg",
@@ -10997,8 +10997,166 @@
       {
         "name": "Niket",
         "photo": "https://secure.meetupstatic.com/photos/member/d/a/0/f/highres_266275823.jpeg"
+      },
+      {
+        "name": "Amir",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/2/8/c/highres_256237516.jpeg"
+      },
+      {
+        "name": "shraddha ",
+        "photo": "https://secure.meetupstatic.com/photos/member/f/4/2/highres_326463906.jpeg"
       }
     ],
     "id": 215
+  },
+  {
+    "name": "Have hot pot at LaoJie! \ud83c\udf72\ud83d\ude0b",
+    "types": null,
+    "region": "nyc",
+    "borough": "Brooklyn",
+    "neighborhood": "Brooklyn",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-05",
+    "end": null,
+    "startTime": "20:30",
+    "endTime": "22:30",
+    "price": 35,
+    "address": "811 53rd St, Brooklyn, NY 11220, USA",
+    "lat": 40.758,
+    "lng": -73.9855,
+    "locationName": "LaoJie",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317610615/",
+    "rsvpCount": 6,
+    "spotsLeft": 8,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/5/f/f/b/highres_537324571.jpeg",
+    "thingsToKnow": "Hot pot is all you can eat for $35 per person (before tax and tip, as of 11/27/26)",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Jessica Wang",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/a/1/highres_326048353.jpeg"
+      },
+      {
+        "name": "Alan",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/1/b/d/highres_316057309.jpeg"
+      },
+      {
+        "name": "Ben",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/d/0/9/highres_312876105.jpeg"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$35"
+    ],
+    "id": 216
+  },
+  {
+    "name": "Borough Hoppers Holiday Party at Kaia! \ud83e\udd73\ud83c\udf89",
+    "types": null,
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-06",
+    "end": null,
+    "startTime": "17:45",
+    "endTime": "19:45",
+    "price": 10,
+    "address": "1446 1st Ave, New York, NY 10021, USA",
+    "lat": 40.758,
+    "lng": -73.9855,
+    "locationName": "Kaia South African Restaurant and Wine Bar",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317610961/",
+    "rsvpCount": 7,
+    "spotsLeft": 23,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/6/1/d/a/highres_537325050.jpeg",
+    "thingsToKnow": "https://eastsidefeed.com/food-and-drink/kaia-wine-bar-is-closing-less-than-a-year-after-its-big-move/",
+    "attendees": [
+      {
+        "name": "Caroline",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/c/c/0/highres_320831456.jpeg"
+      },
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Prakhar Agrawal",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/6/3/1/highres_316594353.jpeg"
+      },
+      {
+        "name": "Alan",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/1/b/d/highres_316057309.jpeg"
+      },
+      {
+        "name": "Van Hoang",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/8/3/6/highres_326670774.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$10"
+    ],
+    "id": 217
+  },
+  {
+    "name": "Holiday Afterparty at The Raven Pub & Melody\u2019s Piano Pub! \ud83d\udc26\u200d\u2b1b\ud83c\udf7b\ud83c\udfb9\ud83c\udfb7",
+    "types": null,
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-06",
+    "end": null,
+    "startTime": "20:00",
+    "endTime": "22:00",
+    "price": 10,
+    "address": "1471 1st Ave, New York, NY 10075, USA",
+    "lat": 40.758,
+    "lng": -73.9855,
+    "locationName": "The Raven Pub NYC",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317611012/",
+    "rsvpCount": 9,
+    "spotsLeft": 21,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/6/2/4/6/highres_537325158.jpeg",
+    "thingsToKnow": "Melody\u2019s Piano Bar: Has a $10 cover after 7pm",
+    "attendees": [
+      {
+        "name": "Caroline",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/c/c/0/highres_320831456.jpeg"
+      },
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Prakhar Agrawal",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/6/3/1/highres_316594353.jpeg"
+      },
+      {
+        "name": "Emmy ",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/b/4/c/highres_286151084.jpeg"
+      },
+      {
+        "name": "Van Hoang",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/8/3/6/highres_326670774.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$10"
+    ],
+    "id": 218
   }
 ]
