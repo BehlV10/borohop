@@ -208,7 +208,7 @@
     }
     if (params.get("types")) {
       const types = params.get("types").split(",");
-      types.forEach(t => typeMulti.values.add(t));
+      types.map(toGroupKey).filter(Boolean).forEach(g => typeMulti.values.add(g));
       typeMulti.refreshLabel();
     }
     if (params.get("locs")) {
@@ -261,6 +261,23 @@
   };
   function typeColor(t) { return TYPE_COLORS[t] || "#5B584F"; }
   function typeEmoji(t) { return TYPE_EMOJIS[t] || "📍"; }
+
+  /* Broad groups shown in the UI; data keeps the fine-grained Meetup-derived types. */
+  const CATEGORY_GROUPS = [
+    { key: "Food", label: "Food & Drinks", emoji: "🍜", types: ["Food"] },
+    { key: "Shows", label: "Film & Shows", emoji: "🎬", types: ["Film", "Theatre", "Concerts"] },
+    { key: "Outdoors", label: "Outdoors", emoji: "🌳", types: ["Nature", "Sports"] },
+    { key: "Culture", label: "Culture & Games", emoji: "🎨", types: ["Culture", "Museums", "Board Games"] },
+    { key: "Nightlife", label: "Nightlife", emoji: "💃", types: ["Dance", "EDM"] },
+    { key: "Trips", label: "Trips", emoji: "✈️", types: ["Field Trip"] },
+  ];
+  const GROUP_BY_KEY = Object.fromEntries(CATEGORY_GROUPS.map(g => [g.key, g]));
+  const GROUP_OF_TYPE = Object.fromEntries(CATEGORY_GROUPS.flatMap(g => g.types.map(t => [t, g.key])));
+  function eventGroups(ev) {
+    return [...new Set((ev.types || []).map(t => GROUP_OF_TYPE[t]).filter(Boolean))];
+  }
+  // Accepts a group key or a legacy type name (old shared links used ?types=Board%20Games)
+  function toGroupKey(v) { return GROUP_BY_KEY[v] ? v : GROUP_OF_TYPE[v]; }
   function primaryType(ev) { return [...(ev.types || ["Culture"])].sort()[0]; }
 
   /* ============ Real MTA Subway Bullet Colors ============ */
@@ -472,52 +489,45 @@
     const chipWeekend = document.getElementById("chipWeekend");
     const chipFree = document.getElementById("chipFree");
     const chipNearMe = document.getElementById("chipNearMe");
-    const chipFood = document.getElementById("chipFood");
-    const chipGames = document.getElementById("chipGames");
-    const chipNature = document.getElementById("chipNature");
-    const chipCulture = document.getElementById("chipCulture");
-    const chipConcerts = document.getElementById("chipConcerts");
-    const chipSports = document.getElementById("chipSports");
-    const chipManhattan = document.getElementById("chipManhattan");
-    const chipBrooklyn = document.getElementById("chipBrooklyn");
-    const chipQueens = document.getElementById("chipQueens");
-
     if (chipSaved) chipSaved.classList.toggle("active", filterSavedActive);
     if (chipNearMe) chipNearMe.classList.toggle("active", filterNearMeActive);
     if (chipFree) chipFree.classList.toggle("active", priceMulti.values.size === 1 && priceMulti.values.has("free"));
     if (chipWeekend) chipWeekend.classList.toggle("active", datesPicker.selected.size > 0);
 
-    if (chipFood) chipFood.classList.toggle("active", typeMulti.values.size === 1 && typeMulti.values.has("Food"));
-    if (chipGames) chipGames.classList.toggle("active", typeMulti.values.size === 1 && typeMulti.values.has("Board Games"));
-    if (chipNature) chipNature.classList.toggle("active", typeMulti.values.size === 1 && typeMulti.values.has("Nature"));
-    if (chipCulture) chipCulture.classList.toggle("active", typeMulti.values.size === 1 && typeMulti.values.has("Culture"));
-    if (chipConcerts) chipConcerts.classList.toggle("active", typeMulti.values.size === 1 && typeMulti.values.has("Concerts"));
-    if (chipSports) chipSports.classList.toggle("active", typeMulti.values.size === 1 && typeMulti.values.has("Sports"));
-
-    if (chipManhattan) chipManhattan.classList.toggle("active", locMulti.values.size === 1 && locMulti.values.has("Manhattan"));
-    if (chipBrooklyn) chipBrooklyn.classList.toggle("active", locMulti.values.size === 1 && locMulti.values.has("Brooklyn"));
-    if (chipQueens) chipQueens.classList.toggle("active", locMulti.values.size === 1 && locMulti.values.has("Queens"));
+    renderCategoryChips();
 
     const anyPresetActive = filterSavedActive || filterNearMeActive || (priceMulti.values.size > 0) || (typeMulti.values.size > 0) || (locMulti.values.size > 0) || (datesPicker.selected.size > 0) || Boolean(searchText);
     if (chipAll) chipAll.classList.toggle("active", !anyPresetActive);
   }
 
   let hopToLocation = null; // set by initPresetChips; used by the hero subway stations
+  let toggleCategoryGroup = null; // set by initPresetChips; used by the dynamic category chips
+
+  /* Category chips: only groups with events in the current Upcoming/Past view, with counts. */
+  function renderCategoryChips() {
+    const wrap = document.getElementById("categoryChips");
+    if (!wrap || !ALL_EVENTS.length) return;
+    const inMode = ALL_EVENTS.filter(ev => (dateMode === "upcoming") === isUpcoming(ev));
+    const counts = {};
+    inMode.forEach(ev => eventGroups(ev).forEach(g => { counts[g] = (counts[g] || 0) + 1; }));
+    const only = typeMulti.values.size === 1 ? [...typeMulti.values][0] : null;
+    const html = CATEGORY_GROUPS
+      .filter(g => counts[g.key] || only === g.key)
+      .sort((a, b) => (counts[b.key] || 0) - (counts[a.key] || 0))
+      .map(g => `<button type="button" class="chip${only === g.key ? " active" : ""}" data-group="${g.key}" aria-pressed="${only === g.key}">${g.emoji} ${escapeAttr(g.label)} <span class="chip-count">${counts[g.key] || 0}</span></button>`)
+      .join("");
+    if (wrap._html !== html) {
+      wrap._html = html;
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("[data-group]").forEach(b => b.addEventListener("click", () => toggleCategoryGroup && toggleCategoryGroup(b.dataset.group)));
+    }
+  }
 
   function initPresetChips() {
     const chipAll = document.getElementById("chipAll");
     const chipSaved = document.getElementById("chipSaved");
     const chipWeekend = document.getElementById("chipWeekend");
     const chipFree = document.getElementById("chipFree");
-    const chipFood = document.getElementById("chipFood");
-    const chipGames = document.getElementById("chipGames");
-    const chipNature = document.getElementById("chipNature");
-    const chipCulture = document.getElementById("chipCulture");
-    const chipConcerts = document.getElementById("chipConcerts");
-    const chipSports = document.getElementById("chipSports");
-    const chipManhattan = document.getElementById("chipManhattan");
-    const chipBrooklyn = document.getElementById("chipBrooklyn");
-    const chipQueens = document.getElementById("chipQueens");
     const chipNearMe = document.getElementById("chipNearMe");
 
     function toggleCategory(catName) {
@@ -549,6 +559,7 @@
     }
 
     hopToLocation = toggleLocation;
+    toggleCategoryGroup = toggleCategory;
 
     if (chipAll) {
       chipAll.addEventListener("click", () => {
@@ -610,17 +621,6 @@
         updateUrlState();
       });
     }
-
-    if (chipFood) chipFood.addEventListener("click", () => toggleCategory("Food"));
-    if (chipGames) chipGames.addEventListener("click", () => toggleCategory("Board Games"));
-    if (chipNature) chipNature.addEventListener("click", () => toggleCategory("Nature"));
-    if (chipCulture) chipCulture.addEventListener("click", () => toggleCategory("Culture"));
-    if (chipConcerts) chipConcerts.addEventListener("click", () => toggleCategory("Concerts"));
-    if (chipSports) chipSports.addEventListener("click", () => toggleCategory("Sports"));
-
-    if (chipManhattan) chipManhattan.addEventListener("click", () => toggleLocation("Manhattan"));
-    if (chipBrooklyn) chipBrooklyn.addEventListener("click", () => toggleLocation("Brooklyn"));
-    if (chipQueens) chipQueens.addEventListener("click", () => toggleLocation("Queens"));
 
     if (chipNearMe) {
       chipNearMe.addEventListener("click", () => {
@@ -940,9 +940,7 @@
     allLabel: "All categories",
     onChange: markFiltersPending,
     sections: [{
-      items: Object.keys(TYPE_COLORS).map(t => ({
-        value: t, label: t, emoji: typeEmoji(t)
-      }))
+      items: CATEGORY_GROUPS.map(g => ({ value: g.key, label: g.label, emoji: g.emoji }))
     }]
   });
 
@@ -1102,6 +1100,7 @@
 
   function applyFilters() {
     syncHeroStations();
+    renderCategoryChips();
     const selDates = datesPicker.selected;
     const types = typeMulti.values;
     const prices = priceMulti.values;
@@ -1125,7 +1124,7 @@
 
       // Categories
       if (types.size > 0) {
-        const hasType = ev.types && ev.types.some(t => types.has(t));
+        const hasType = eventGroups(ev).some(g => types.has(g));
         if (!hasType) return false;
       }
 
@@ -1301,9 +1300,10 @@
       <div class="l4" style="color:var(--ink-soft);font-size:11.5px;">${escapeAttr(ev.address)}</div>
     `;
 
-    const tagsHtml = (ev.types && ev.types.length) ? `
+    const groups = eventGroups(ev).map(k => GROUP_BY_KEY[k]);
+    const tagsHtml = groups.length ? `
       <div class="event-tags-list">
-        ${ev.types.map(t => `<button type="button" class="event-tag" data-type="${escapeAttr(t)}" title="Filter by ${escapeAttr(t)}">${typeEmoji(t)} ${escapeAttr(t)}</button>`).join("")}
+        ${groups.map(g => `<button type="button" class="event-tag" data-type="${g.key}" title="Filter by ${escapeAttr(g.label)}">${g.emoji} ${escapeAttr(g.label)}</button>`).join("")}
       </div>
     ` : "";
 
@@ -1453,7 +1453,8 @@
         typeMulti.refreshLabel();
         applyFilters();
         updateUrlState();
-        showToast(`Filtered by ${t}`);
+        updatePresetChipsUI();
+        showToast(`Filtered by ${GROUP_BY_KEY[t]?.label || t}`);
       });
     });
 

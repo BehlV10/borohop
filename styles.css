@@ -2064,3 +2064,19 @@ header.hero .hero-sub {
 .results .row img { border-radius: 10px; }
 .results { border-top: 0; }
 .results .row.highlighted { border-radius: 16px; border-color: var(--accent); }
+
+/* Dynamic category chips (v18) */
+.chip-group { display: contents; }
+.chip-count {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 3px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.chip.active .chip-count { background: rgba(255, 255, 255, 0.22); color: inherit; }

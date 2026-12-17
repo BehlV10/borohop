@@ -12,7 +12,7 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0039A6">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body class="view-list">
 <div class="wrap">
@@ -59,19 +59,11 @@
     <button type="button" class="chip" id="chipWeekend" data-filter="weekend">🔥 This Weekend</button>
     <button type="button" class="chip" id="chipFree" data-filter="free">🆓 Free Only</button>
     <button type="button" class="chip" id="chipSaved" data-filter="saved">⭐ Saved (<span id="savedCountBadge">0</span>)</button>
+    <button type="button" class="chip" id="chipNearMe" data-filter="nearme">📍 Near Me</button>
+    <span class="chip-group" id="categoryChips" role="group" aria-label="Categories"></span>
     <button type="button" class="chip chip-more-filters" id="toggleFiltersBtn" aria-expanded="false" aria-controls="filtersSection" title="Custom dates, categories, locations &amp; expenses">
       ⚙️ More Filters <span class="filters-active-count" id="filtersActiveBadge" hidden>0</span> <span class="filters-arrow">▼</span>
     </button>
-    <button type="button" class="chip" id="chipNearMe" data-filter="nearme">📍 Near Me</button>
-    <button type="button" class="chip" id="chipFood" data-filter="food">🍔 Food &amp; Drinks</button>
-    <button type="button" class="chip" id="chipGames" data-filter="games">🎲 Board Games</button>
-    <button type="button" class="chip" id="chipNature" data-filter="nature">🌳 Outdoors &amp; Nature</button>
-    <button type="button" class="chip" id="chipCulture" data-filter="culture">🎭 Culture &amp; Arts</button>
-    <button type="button" class="chip" id="chipConcerts" data-filter="concerts">🎷 Music &amp; Concerts</button>
-    <button type="button" class="chip" id="chipSports" data-filter="sports">⚽ Sports</button>
-    <button type="button" class="chip" id="chipManhattan" data-filter="boro-manhattan">🗽 Manhattan</button>
-    <button type="button" class="chip" id="chipBrooklyn" data-filter="boro-brooklyn">🌉 Brooklyn</button>
-    <button type="button" class="chip" id="chipQueens" data-filter="boro-queens">🥟 Queens</button>
   </div>
 
   <!-- Filters: 2x2 Grid -->
@@ -302,6 +294,6 @@
 <!-- Feedback Toast Notification -->
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
