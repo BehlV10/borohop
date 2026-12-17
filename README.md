@@ -19,7 +19,6 @@ A modern, fast, zero-tracking NYC event directory for **Borough Hoppers**, compl
 
 ### 2. Sharability & Personal Utility (100% Zero-Tracking)
 * **Shareable Deep Links:** Every filter, search term, category, date mode, and view mode syncs to URL query parameters (e.g. `?q=board+games&mode=upcoming`). Includes a 1-click **🔗 Share** button that copies the clean URL to the clipboard.
-* **Starred / Saved Events:** Attendees can click the ⭐ star button on any event card to save it to browser `localStorage`. A quick filter chip (`⭐ Saved (3)`) displays their personal weekend shortlist instantly.
 * **Multi-Calendar Support:**
   * **Google Calendar:** Direct 1-click add link.
   * **Apple / Outlook Calendar (.ics):** Generates and downloads standard RFC 5545 `.ics` calendar files on the fly, opening the native iOS/macOS event add sheet in 1 tap.
@@ -29,7 +28,7 @@ A modern, fast, zero-tracking NYC event directory for **Borough Hoppers**, compl
   * Urgency indicator: `⚠️ Only 3 spots left` (orange/red pill), `🚫 Full / Waitlist`, or `👥 18 going`.
   * Price: `🟢 Free` or `💲 $20 to $30`.
   * Timing: `🔥 Happening Today`, `⚡ Tomorrow`.
-* **Quick Filter Preset Chips:** One-tap quick filters for `⭐ Saved`, `🔥 This Weekend`, `🆓 Free Only`, `🍔 Food & Drinks`, `🎲 Board Games`, and `📍 Near Me`.
+* **Quick Filter Preset Chips:** One-tap quick filters for `🔥 This Weekend`, `🆓 Free Only` and `📍 Near Me`, plus category chips that only appear when the current view has matching events.
 * **Mobile-Friendly Bottom Sheets:** Filter popovers slide up smoothly from the bottom on phones rather than covering the center of the screen with a clunky dark box.
 
 ### 4. NYC Transit & Location Intelligence

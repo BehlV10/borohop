@@ -15,7 +15,6 @@
   --green-bg: #E8F5E9;
   --orange-badge: #B71C1C;
   --orange-bg: #FFEBEE;
-  --star-gold: #F59E0B;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
   --radius-sm: 4px;
@@ -41,7 +40,6 @@
   --green-bg: rgba(76, 175, 80, 0.15);
   --orange-badge: #FF8A80;
   --orange-bg: rgba(244, 67, 54, 0.15);
-  --star-gold: #FBBF24;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
@@ -499,50 +497,6 @@ header h1 {
 .swatch { margin-right: 6px; }
 
 /* Star Favorite Button */
-.star-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--ink-subtle);
-  padding: 4px;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-pill);
-  transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease;
-  flex-shrink: 0;
-}
-.star-btn:hover {
-  transform: scale(1.18);
-  color: var(--star-gold);
-  background: rgba(245, 158, 11, 0.12);
-}
-.star-btn.is-starred {
-  color: var(--star-gold);
-}
-.star-btn.is-starred:hover {
-  transform: scale(1.18);
-  color: var(--star-gold);
-  background: rgba(245, 158, 11, 0.16);
-}
-.star-btn:active {
-  transform: scale(0.92);
-}
-.star-icon {
-  display: block;
-  pointer-events: none;
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-.star-btn.is-starred .star-icon {
-  animation: starPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-@keyframes starPop {
-  0% { transform: scale(0.6); }
-  50% { transform: scale(1.25); }
-  100% { transform: scale(1); }
-}
-
 /* Badges line */
 .badges-row {
   display: flex;
@@ -2080,6 +2034,3 @@ header.hero .hero-sub {
   text-align: center;
 }
 .chip.active .chip-count { background: rgba(255, 255, 255, 0.22); color: inherit; }
-
-/* Saved mode shows past and upcoming together, so the Upcoming/Past toggle is inactive */
-body.saved-mode .date-mode-segments { opacity: 0.45; }

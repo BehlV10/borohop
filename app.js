@@ -21,7 +21,6 @@
   let activeAlbum = null;
   let userCoords = null; // { lat, lng } from Geolocation
   let filterNearMeActive = false;
-  let filterSavedActive = false;
   let imagesEnabled = true;
   let dateMode = "upcoming"; // "upcoming" | "past"
   let searchText = "";
@@ -29,50 +28,8 @@
   const EVENTS_PER_PAGE = 4;
   let pageBreaks = [0];
 
-  /* ============ Saved / Starred Events (localStorage) ============ */
-  const SAVED_STORAGE_KEY = "borohop_saved_events";
-  function getSavedEventKeys() {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || "[]"));
-    } catch {
-      return new Set();
-    }
-  }
-  function saveEventKeys(set) {
-    try {
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify([...set]));
-    } catch (e) {
-      console.warn("Could not write to localStorage:", e);
-    }
-    updateSavedCountBadge();
-  }
-  function eventKey(ev) {
-    return ev.rsvpUrl || `${ev.name}_${ev.start}`;
-  }
-  function isSaved(ev) {
-    return getSavedEventKeys().has(eventKey(ev));
-  }
-  function toggleSaved(ev) {
-    const keys = getSavedEventKeys();
-    const k = eventKey(ev);
-    if (keys.has(k)) {
-      keys.delete(k);
-      showToast("Removed from Saved");
-    } else {
-      keys.add(k);
-      showToast("⭐ Added to Saved events");
-    }
-    saveEventKeys(keys);
-    renderList(lastFiltered);
-    if (filterSavedActive) applyFilters();
-  }
-  function updateSavedCountBadge() {
-    const el = document.getElementById("savedCountBadge");
-    if (!el) return;
-    const keys = getSavedEventKeys();
-    // Once data is loaded, count only saved events that still exist
-    el.textContent = ALL_EVENTS.length ? ALL_EVENTS.filter(ev => keys.has(eventKey(ev))).length : keys.size;
-  }
+  // Saved events were removed; clear what older versions stored in this browser.
+  try { localStorage.removeItem("borohop_saved_events"); } catch {}
 
   /* ============ Dark Mode Theme ============ */
   const THEME_KEY = "borohop_theme";
@@ -166,7 +123,6 @@
     const params = new URLSearchParams();
     if (dateMode !== "upcoming") params.set("mode", dateMode);
     if (searchText) params.set("q", searchText);
-    if (filterSavedActive) params.set("saved", "1");
     if (typeMulti.values.size > 0) params.set("types", [...typeMulti.values].join(","));
     if (locMulti.values.size > 0) params.set("locs", [...locMulti.values].join(","));
     if (priceMulti.values.size > 0) params.set("prices", [...priceMulti.values].join(","));
@@ -204,10 +160,6 @@
     if (params.get("q")) {
       searchText = params.get("q");
       document.getElementById("searchBox").value = searchText;
-    }
-    if (params.get("saved") === "1") {
-      filterSavedActive = true;
-      document.getElementById("chipSaved").classList.add("active");
     }
     if (params.get("types")) {
       const types = params.get("types").split(",");
@@ -488,18 +440,16 @@
   /* ============ Quick Preset Chips Handler ============ */
   function updatePresetChipsUI() {
     const chipAll = document.getElementById("chipAll");
-    const chipSaved = document.getElementById("chipSaved");
     const chipWeekend = document.getElementById("chipWeekend");
     const chipFree = document.getElementById("chipFree");
     const chipNearMe = document.getElementById("chipNearMe");
-    if (chipSaved) chipSaved.classList.toggle("active", filterSavedActive);
     if (chipNearMe) chipNearMe.classList.toggle("active", filterNearMeActive);
     if (chipFree) chipFree.classList.toggle("active", priceMulti.values.size === 1 && priceMulti.values.has("free"));
     if (chipWeekend) chipWeekend.classList.toggle("active", datesPicker.selected.size > 0);
 
     renderCategoryChips();
 
-    const anyPresetActive = filterSavedActive || filterNearMeActive || (priceMulti.values.size > 0) || (typeMulti.values.size > 0) || (locMulti.values.size > 0) || (datesPicker.selected.size > 0) || Boolean(searchText);
+    const anyPresetActive = filterNearMeActive || (priceMulti.values.size > 0) || (typeMulti.values.size > 0) || (locMulti.values.size > 0) || (datesPicker.selected.size > 0) || Boolean(searchText);
     if (chipAll) chipAll.classList.toggle("active", !anyPresetActive);
   }
 
@@ -528,7 +478,6 @@
 
   function initPresetChips() {
     const chipAll = document.getElementById("chipAll");
-    const chipSaved = document.getElementById("chipSaved");
     const chipWeekend = document.getElementById("chipWeekend");
     const chipFree = document.getElementById("chipFree");
     const chipNearMe = document.getElementById("chipNearMe");
@@ -566,7 +515,6 @@
 
     if (chipAll) {
       chipAll.addEventListener("click", () => {
-        filterSavedActive = false;
         filterNearMeActive = false;
         datesPicker.clear();
         typeMulti.clear();
@@ -583,15 +531,6 @@
         applyFilters();
         updateUrlState();
         showToast("✨ Showing all events");
-      });
-    }
-
-    if (chipSaved) {
-      chipSaved.addEventListener("click", () => {
-        filterSavedActive = !filterSavedActive;
-        updatePresetChipsUI();
-        applyFilters();
-        updateUrlState();
       });
     }
 
@@ -992,7 +931,6 @@
       locMulti.clear();
       priceMulti.clear();
       searchText = "";
-      filterSavedActive = false;
       filterNearMeActive = false;
       document.querySelectorAll(".chip:not(.chip-more-filters)").forEach(c => c.classList.remove("active"));
       document.getElementById("searchBox").value = "";
@@ -1008,7 +946,6 @@
       document.querySelectorAll(".dms-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       dateMode = btn.dataset.mode === "past" ? "past" : "upcoming";
-      filterSavedActive = false; // picking a timeframe leaves the Saved list
       applyFilters();
       updateUrlState();
     });
@@ -1110,12 +1047,7 @@
     const prices = priceMulti.values;
     const locs = locMulti.values;
 
-    document.body.classList.toggle("saved-mode", filterSavedActive);
-
     lastFiltered = ALL_EVENTS.filter(ev => {
-      // Saved is "my list": every saved event, past or upcoming, ignoring other filters except search
-      if (filterSavedActive) return isSaved(ev) && matchesSearch(ev);
-
       // Date mode (Upcoming vs Past)
       const upcoming = isUpcoming(ev);
       if (dateMode === "upcoming" && !upcoming) return false;
@@ -1169,12 +1101,6 @@
       lastFiltered.sort((a, b) => {
         const ka = (a.start || "") + "T" + (a.startTime || "00:00");
         const kb = (b.start || "") + "T" + (b.startTime || "00:00");
-        if (filterSavedActive) {
-          // Upcoming saved events first (soonest first), then past ones (most recent first)
-          const ua = isUpcoming(a), ub = isUpcoming(b);
-          if (ua !== ub) return ua ? -1 : 1;
-          return ua ? ka.localeCompare(kb) : kb.localeCompare(ka);
-        }
         return dateMode === "upcoming" ? ka.localeCompare(kb) : kb.localeCompare(ka);
       });
     }
@@ -1193,12 +1119,7 @@
       const modeLabel = dateMode === "past" ? "past" : "upcoming";
       const freeCount = list.filter(e => e.price === 0).length;
       const freeTag = freeCount > 0 ? ` • ${freeCount} Free` : "";
-      if (filterSavedActive) {
-        const up = list.filter(isUpcoming).length;
-        countEl.textContent = `⭐ ${list.length} saved event${list.length === 1 ? "" : "s"}${list.length ? ` • ${up} upcoming` : ""}`;
-      } else {
-        countEl.textContent = `Showing ${list.length} ${modeLabel} event${list.length === 1 ? "" : "s"}${freeTag}`;
-      }
+      countEl.textContent = `Showing ${list.length} ${modeLabel} event${list.length === 1 ? "" : "s"}${freeTag}`;
     }
     renderList(list);
     recomputePageBreaks();
@@ -1288,19 +1209,9 @@
 
   function buildRowHtml(ev) {
     const isPast = dateMode === "past";
-    const starred = isSaved(ev);
-    const starClass = starred ? "star-btn is-starred" : "star-btn";
-    const starLabel = starred ? "Remove from saved" : "Save event";
-    const starIcon = starred
-      ? `<svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
-      : `<svg class="star-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-
     const header = `
       <div class="row-header">
         <div class="l1"><span class="swatch" aria-hidden="true">${typeEmoji(primaryType(ev))}</span>${escapeAttr(ev.name)}</div>
-        <button type="button" class="${starClass}" data-ev-id="${ev.id}" aria-label="${starLabel}" title="${starLabel}">
-          ${starIcon}
-        </button>
       </div>
       ${buildBadges(ev)}
     `;
@@ -1430,15 +1341,6 @@
     const resultsEl = document.getElementById("results");
     if (!resultsEl) return;
 
-    if (list.length === 0 && filterSavedActive) {
-      resultsEl.innerHTML = `
-        <li class="empty">
-          <strong>${searchText ? "No saved events match your search." : "No saved events yet."}</strong>
-          Tap the ☆ on any event to keep it here. Saved events stay on this device only.
-        </li>
-      `;
-      return;
-    }
     if (list.length === 0) {
       resultsEl.innerHTML = `
         <li class="empty">
@@ -1450,15 +1352,6 @@
     }
 
     resultsEl.innerHTML = list.map(buildRowHtml).join("");
-
-    // Attach Star buttons
-    resultsEl.querySelectorAll(".star-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = Number(btn.dataset.evId);
-        const ev = ALL_EVENTS.find(e => e.id === id);
-        if (ev) toggleSaved(ev);
-      });
-    });
 
     // Attach .ics calendar download buttons
     resultsEl.querySelectorAll(".ics-btn").forEach(btn => {
@@ -1667,7 +1560,6 @@
     const info = document.getElementById("mapSelectedInfo");
     if (info) {
       info.innerHTML = `<ul class="results" style="margin-top:0;">${buildRowHtml(ev)}</ul>`;
-      info.querySelectorAll(".star-btn").forEach(b => b.addEventListener("click", () => toggleSaved(ev)));
       info.querySelectorAll(".ics-btn").forEach(b => b.addEventListener("click", () => downloadIcsFile(ev)));
       info.querySelectorAll(".attendees-btn").forEach(b => b.addEventListener("click", () => openAttendeesModal(ev)));
     }
@@ -2172,7 +2064,6 @@
     }
 
     ALL_EVENTS.forEach((ev, idx) => { ev.id = idx; });
-    updateSavedCountBadge();
     initPresetChips();
     applyUrlParams();
     applyFilters();
