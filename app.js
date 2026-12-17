@@ -101,21 +101,30 @@
   const listLabel = document.getElementById("viewListLabel");
   const mapLabel = document.getElementById("viewMapLabel");
   const galleryLabel = document.getElementById("viewGalleryLabel");
+  const ideasLabel = document.getElementById("viewIdeasLabel");
+  const VIEW_MODES = ["list", "map", "gallery", "ideas"];
+  const VIEW_TITLES = { gallery: "📸 Community Photo Gallery", ideas: "💡 Suggest & vote on hops" };
+
+  function currentView() {
+    return VIEW_MODES.find(m => document.body.classList.contains(`view-${m}`)) || "list";
+  }
 
   function setViewMode(mode, pushHistory = false) {
-    const validMode = (mode === "map" || mode === "gallery") ? mode : "list";
-    document.body.classList.toggle("view-map", validMode === "map");
-    document.body.classList.toggle("view-list", validMode === "list");
-    document.body.classList.toggle("view-gallery", validMode === "gallery");
+    const validMode = VIEW_MODES.includes(mode) ? mode : "list";
+    VIEW_MODES.forEach(m => document.body.classList.toggle(`view-${m}`, validMode === m));
     listLabel?.classList.toggle("active", validMode === "list");
     mapLabel?.classList.toggle("active", validMode === "map");
     galleryLabel?.classList.toggle("active", validMode === "gallery");
+    ideasLabel?.classList.toggle("active", validMode === "ideas");
+    const viewTitle = document.getElementById("controlsViewLabel");
+    if (viewTitle && VIEW_TITLES[validMode]) viewTitle.textContent = VIEW_TITLES[validMode];
 
     const radio = document.querySelector(`input[name="viewMode"][value="${validMode}"]`);
     if (radio) radio.checked = true;
 
     if (validMode === "map" && typeof ensureMapAndRender === "function") ensureMapAndRender(lastFiltered);
     if (validMode === "gallery" && typeof initGalleryView === "function") initGalleryView();
+    if (validMode === "ideas") initIdeasView();
     updateUrlState(pushHistory);
   }
 
@@ -126,9 +135,7 @@
     if (typeMulti.values.size > 0) params.set("types", [...typeMulti.values].join(","));
     if (locMulti.values.size > 0) params.set("locs", [...locMulti.values].join(","));
     if (priceMulti.values.size > 0) params.set("prices", [...priceMulti.values].join(","));
-    const viewMode = document.body.classList.contains("view-gallery")
-      ? "gallery"
-      : (document.body.classList.contains("view-map") ? "map" : "list");
+    const viewMode = currentView();
     if (viewMode !== "list") params.set("view", viewMode);
     if (viewMode === "gallery") {
       const curParams = new URLSearchParams(window.location.search);
@@ -2706,6 +2713,362 @@
     setViewMode(view, false);
     if (view === "gallery") {
       renderGallery();
+    }
+  });
+
+  /* ============ Ideas board: suggest an event & vote ============ */
+  // Backed by the Cloudflare Worker in cloudflare/ideas. The API URL comes from the
+  // borohop-ideas-api meta tag; localStorage "borohop_ideas_api" overrides it for local testing.
+  const IDEAS_API = (localStorage.getItem("borohop_ideas_api")
+    || document.querySelector('meta[name="borohop-ideas-api"]')?.content || "").trim().replace(/\/+$/, "");
+  // Until the Worker is deployed and its URL is in the meta tag, hide the Ideas tab and links.
+  if (!IDEAS_API) document.body.classList.add("ideas-off");
+  const VOTER_KEY = "borohop_voter";
+  const MY_IDEAS_KEY = "borohop_my_ideas";
+  const ADMIN_KEY = "borohop_ideas_admin";
+
+  const ideasState = { ideas: [], tab: "top", loaded: false, loading: false, error: "" };
+
+  function voterId() {
+    let id = localStorage.getItem(VOTER_KEY);
+    if (!id || !/^[A-Za-z0-9-]{16,64}$/.test(id)) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join(""));
+      localStorage.setItem(VOTER_KEY, id);
+    }
+    return id;
+  }
+
+  async function ideasFetch(path, { method = "GET", body, admin = false } = {}) {
+    const headers = {};
+    if (body) headers["Content-Type"] = "application/json";
+    if (admin) headers.Authorization = `Bearer ${localStorage.getItem(ADMIN_KEY) || ""}`;
+    const res = await fetch(IDEAS_API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || `Request failed (${res.status})`);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function myIdeas() {
+    try { return JSON.parse(localStorage.getItem(MY_IDEAS_KEY) || "[]"); } catch { return []; }
+  }
+  function saveMyIdeas(list) {
+    localStorage.setItem(MY_IDEAS_KEY, JSON.stringify(list.slice(-20)));
+  }
+
+  function timeAgo(iso) {
+    const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 3600) return `${Math.max(1, Math.round(s / 60))}m ago`;
+    if (s < 86400) return `${Math.round(s / 3600)}h ago`;
+    if (s < 86400 * 30) return `${Math.round(s / 86400)}d ago`;
+    return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  }
+
+  function initIdeasView() {
+    if (!IDEAS_API) {
+      ideasState.error = "offline";
+      renderIdeas();
+      return;
+    }
+    if (!ideasState.loaded && !ideasState.loading) loadIdeas();
+    else renderIdeas();
+    if (localStorage.getItem(ADMIN_KEY)) loadAdminIdeas();
+  }
+
+  async function loadIdeas() {
+    ideasState.loading = true;
+    renderIdeas();
+    try {
+      const data = await ideasFetch(`/ideas?voter=${encodeURIComponent(voterId())}`);
+      ideasState.ideas = data.ideas || [];
+      ideasState.loaded = true;
+      ideasState.error = "";
+    } catch (err) {
+      ideasState.error = err.message || "error";
+    } finally {
+      ideasState.loading = false;
+      renderIdeas();
+    }
+  }
+
+  function ideasForTab() {
+    const list = ideasState.ideas;
+    if (ideasState.tab === "planned") {
+      return list.filter(i => i.status === "planned" || i.status === "done")
+        .sort((a, b) => (a.status === "planned" ? 0 : 1) - (b.status === "planned" ? 0 : 1) || b.votes - a.votes);
+    }
+    const open = list.filter(i => i.status === "open");
+    return ideasState.tab === "new"
+      ? open.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      : open.sort((a, b) => b.votes - a.votes || b.createdAt.localeCompare(a.createdAt));
+  }
+
+  // admin: show organizer actions. readonly: static vote count (organizer list, your pending ideas).
+  function ideaCardHtml(idea, { admin = false, readonly = admin } = {}) {
+    const canVote = idea.status === "open" || idea.status === "planned";
+    const voteBtn = readonly ? `<div class="idea-vote static"><span class="idea-vote-arrow">▲</span><span class="idea-vote-count">${idea.votes}</span></div>`
+      : `<button type="button" class="idea-vote${idea.voted ? " voted" : ""}" data-idea-vote="${idea.id}" aria-pressed="${idea.voted ? "true" : "false"}" ${canVote ? "" : "disabled"} aria-label="${idea.voted ? "Remove your vote" : "Upvote"}: ${escapeAttr(idea.title)} (${idea.votes} votes)">
+          <span class="idea-vote-arrow" aria-hidden="true">▲</span><span class="idea-vote-count">${idea.votes}</span>
+        </button>`;
+    const statusBadge = {
+      planned: `<span class="badge idea-status planned">📅 Planned</span>`,
+      done: `<span class="badge idea-status done">✓ Happened</span>`,
+      pending: `<span class="badge idea-status pending">⏳ Pending</span>`,
+      rejected: `<span class="badge idea-status rejected">Rejected</span>`,
+    }[idea.status] || "";
+    const meta = [
+      idea.borough ? `<span class="badge badge-timing">📍 ${escapeAttr(idea.borough)}</span>` : "",
+      idea.name ? `<span>by ${escapeAttr(idea.name)}</span>` : "",
+      idea.createdAt ? `<span>${timeAgo(idea.createdAt)}</span>` : "",
+    ].filter(Boolean).join('<span class="idea-dot" aria-hidden="true">·</span>');
+    const links = [
+      idea.eventUrl ? `<a class="pill-btn primary" href="${escapeAttr(idea.eventUrl)}" target="_blank" rel="noopener noreferrer">RSVP on Meetup ↗</a>` : "",
+      idea.link ? `<a class="pill-btn" href="${escapeAttr(idea.link)}" target="_blank" rel="noopener noreferrer nofollow">More info ↗</a>` : "",
+    ].filter(Boolean).join("");
+    const adminActions = admin ? `<div class="idea-admin-actions">${adminButtons(idea)}</div>` : "";
+    return `
+      <li class="idea-card status-${idea.status}" data-idea-id="${idea.id}">
+        ${voteBtn}
+        <div class="idea-body">
+          <div class="idea-head"><h3 class="idea-title">${escapeAttr(idea.title)}</h3>${statusBadge}</div>
+          ${idea.details ? `<p class="idea-details">${escapeAttr(idea.details).replace(/\n/g, "<br>")}</p>` : ""}
+          <div class="idea-meta">${meta}</div>
+          ${links ? `<div class="idea-links">${links}</div>` : ""}
+          ${adminActions}
+        </div>
+      </li>`;
+  }
+
+  function renderIdeas() {
+    const listEl = document.getElementById("ideasList");
+    const mineEl = document.getElementById("ideasMine");
+    if (!listEl) return;
+    document.querySelectorAll(".ideas-tab").forEach(t => {
+      const on = t.dataset.tab === ideasState.tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const suggestBtn = document.getElementById("ideasSuggestBtn");
+    if (suggestBtn) suggestBtn.disabled = !IDEAS_API;
+
+    if (ideasState.error === "offline") {
+      listEl.innerHTML = `<li class="ideas-empty"><div class="ideas-empty-icon">🔌</div><strong>The ideas board isn't connected yet.</strong>Check back soon. Until then, share ideas in the Meetup group chat.</li>`;
+      if (mineEl) mineEl.innerHTML = "";
+      return;
+    }
+    if (ideasState.loading && !ideasState.loaded) {
+      listEl.innerHTML = `<li class="ideas-empty"><div class="ideas-empty-icon">⏳</div>Loading ideas…</li>`;
+      return;
+    }
+    if (ideasState.error && !ideasState.loaded) {
+      listEl.innerHTML = `<li class="ideas-empty"><div class="ideas-empty-icon">⚠️</div><strong>Couldn't load ideas.</strong><button type="button" class="pill-btn" id="ideasRetryBtn">Try again</button></li>`;
+      document.getElementById("ideasRetryBtn")?.addEventListener("click", loadIdeas);
+      return;
+    }
+
+    // Your own suggestions that an organizer hasn't approved yet (kept for 30 days).
+    const publicIds = new Set(ideasState.ideas.map(i => i.id));
+    const monthAgo = Date.now() - 30 * 86400000;
+    const mine = myIdeas().filter(m => !publicIds.has(m.id) && m.at > monthAgo);
+    saveMyIdeas(mine);
+    if (mineEl) {
+      mineEl.innerHTML = mine.length ? `<p class="ideas-mine-title">Your suggestions awaiting approval</p>
+        <ul class="ideas-list">${mine.map(m => ideaCardHtml({ id: m.id, title: m.title, status: "pending", votes: 0, createdAt: new Date(m.at).toISOString() }, { readonly: true })).join("")}</ul>` : "";
+    }
+
+    const list = ideasForTab();
+    if (!list.length) {
+      const empty = {
+        top: ["💡", "No ideas yet.", "Be the first to suggest a hop!"],
+        new: ["💡", "No ideas yet.", "Be the first to suggest a hop!"],
+        planned: ["📅", "Nothing planned from the board yet.", "Upvote the ideas you'd come to. The top ones get planned."],
+      }[ideasState.tab];
+      listEl.innerHTML = `<li class="ideas-empty"><div class="ideas-empty-icon">${empty[0]}</div><strong>${empty[1]}</strong>${empty[2]}</li>`;
+      return;
+    }
+    listEl.innerHTML = list.map(i => ideaCardHtml(i)).join("");
+  }
+
+  async function toggleVote(id, btn) {
+    const idea = ideasState.ideas.find(i => i.id === id);
+    if (!idea || btn.dataset.busy) return;
+    btn.dataset.busy = "1";
+    const add = !idea.voted;
+    // Optimistic update; rolled back if the request fails.
+    idea.voted = add;
+    idea.votes += add ? 1 : -1;
+    renderIdeas();
+    try {
+      const res = await ideasFetch(`/ideas/${id}/vote`, { method: add ? "POST" : "DELETE", body: { voter: voterId() } });
+      idea.votes = res.votes;
+      idea.voted = res.voted;
+      if (add) showToast("👍 Vote counted");
+    } catch (err) {
+      idea.voted = !add;
+      idea.votes += add ? -1 : 1;
+      showToast(err.message || "Couldn't save your vote");
+    }
+    renderIdeas();
+  }
+
+  /* --- modals --- */
+  function openIdeasModal(id) {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    setTimeout(() => modal.querySelector("input:not([tabindex='-1']), textarea")?.focus(), 30);
+  }
+  function closeIdeasModals() {
+    document.querySelectorAll(".ideas-modal").forEach(m => { m.hidden = true; });
+    document.body.classList.remove("modal-open");
+  }
+  document.querySelectorAll(".ideas-modal [data-close-modal]").forEach(b => b.addEventListener("click", closeIdeasModals));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.querySelector(".ideas-modal:not([hidden])")) closeIdeasModals();
+  });
+
+  document.getElementById("ideasSuggestBtn")?.addEventListener("click", () => openIdeasModal("ideasSuggestModal"));
+
+  document.getElementById("ideasSuggestForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const errEl = document.getElementById("ideasFormError");
+    const submitBtn = document.getElementById("ideasSubmitBtn");
+    const data = Object.fromEntries(new FormData(form).entries());
+    errEl.hidden = true;
+    if ((data.title || "").trim().length < 3) {
+      errEl.textContent = "Give your idea a title (at least 3 characters).";
+      errEl.hidden = false;
+      form.title.focus();
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    try {
+      const res = await ideasFetch("/ideas", { method: "POST", body: data });
+      if (res.id) saveMyIdeas([...myIdeas(), { id: res.id, title: data.title.trim(), at: Date.now() }]);
+      form.reset();
+      closeIdeasModals();
+      showToast("💡 Thanks! Your idea will appear once an organizer approves it.");
+      renderIdeas();
+      if (localStorage.getItem(ADMIN_KEY)) loadAdminIdeas();
+    } catch (err) {
+      errEl.textContent = err.message || "Couldn't send your idea. Try again?";
+      errEl.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit idea";
+    }
+  });
+
+  document.querySelectorAll(".ideas-tab").forEach(t => t.addEventListener("click", () => {
+    ideasState.tab = t.dataset.tab;
+    renderIdeas();
+  }));
+
+  document.getElementById("ideasList")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-idea-vote]");
+    if (btn) toggleVote(Number(btn.dataset.ideaVote), btn);
+  });
+
+  // "Suggest one" / "vote on ideas" links under the event list
+  document.querySelectorAll("[data-open-ideas]").forEach(b => b.addEventListener("click", () => {
+    setViewMode("ideas", true);
+    window.scrollTo({ top: document.getElementById("toolbarLines").getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+    if (b.dataset.openIdeas === "suggest" && IDEAS_API) openIdeasModal("ideasSuggestModal");
+  }));
+
+  /* --- organizer tools --- */
+  function adminButtons(idea) {
+    const b = (action, label, cls = "") => `<button type="button" class="pill-btn ${cls}" data-admin-action="${action}" data-id="${idea.id}">${label}</button>`;
+    const byStatus = {
+      pending: [b("open", "✓ Approve", "primary"), b("rejected", "Reject")],
+      open: [b("planned", "📅 Mark planned", "primary"), b("rejected", "Reject")],
+      planned: [b("done", "✓ Mark happened", "primary"), b("planned", "Edit Meetup link"), b("open", "Back to open")],
+      done: [b("open", "Back to open")],
+      rejected: [b("open", "Approve after all")],
+    };
+    return [...(byStatus[idea.status] || []), b("delete", "Delete", "danger")].join("");
+  }
+
+  async function loadAdminIdeas() {
+    const section = document.getElementById("ideasAdmin");
+    const listEl = document.getElementById("ideasAdminList");
+    if (!section || !listEl || !IDEAS_API) return;
+    try {
+      const { ideas } = await ideasFetch("/admin/ideas", { admin: true });
+      section.hidden = false;
+      document.getElementById("ideasOrganizerBtn").hidden = true;
+      const pending = ideas.filter(i => i.status === "pending").length;
+      section.querySelector("strong").textContent = `🛠️ Organizer · ${pending} pending`;
+      listEl.innerHTML = ideas.length ? ideas.map(i => ideaCardHtml(i, { admin: true })).join("") : `<li class="ideas-empty">No ideas yet.</li>`;
+    } catch (err) {
+      if (err.status === 401) {
+        localStorage.removeItem(ADMIN_KEY);
+        section.hidden = true;
+        document.getElementById("ideasOrganizerBtn").hidden = false;
+      }
+      showToast(err.message || "Couldn't load organizer view");
+    }
+  }
+
+  document.getElementById("ideasOrganizerBtn")?.addEventListener("click", () => {
+    if (!IDEAS_API) { showToast("The ideas board isn't connected yet"); return; }
+    openIdeasModal("ideasAdminModal");
+  });
+
+  document.getElementById("ideasAdminForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const token = e.target.token.value.trim();
+    const errEl = document.getElementById("ideasAdminError");
+    localStorage.setItem(ADMIN_KEY, token);
+    try {
+      await ideasFetch("/admin/ideas", { admin: true });
+      errEl.hidden = true;
+      e.target.reset();
+      closeIdeasModals();
+      showToast("🛠️ Signed in as organizer");
+      loadAdminIdeas();
+    } catch (err) {
+      localStorage.removeItem(ADMIN_KEY);
+      errEl.textContent = err.message || "Couldn't sign in";
+      errEl.hidden = false;
+    }
+  });
+
+  document.getElementById("ideasAdminLockBtn")?.addEventListener("click", () => {
+    localStorage.removeItem(ADMIN_KEY);
+    document.getElementById("ideasAdmin").hidden = true;
+    document.getElementById("ideasOrganizerBtn").hidden = false;
+    showToast("Signed out");
+  });
+
+  document.getElementById("ideasAdminList")?.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-admin-action]");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const action = btn.dataset.adminAction;
+    const idea = { id, title: btn.closest(".idea-card")?.querySelector(".idea-title")?.textContent || "" };
+    try {
+      if (action === "delete") {
+        if (!confirm(`Delete "${idea.title}"? This can't be undone.`)) return;
+        await ideasFetch(`/admin/ideas/${id}`, { method: "DELETE", admin: true });
+      } else {
+        const body = { status: action };
+        if (action === "planned") {
+          const url = prompt("Link to the Meetup event (optional):", "");
+          if (url === null) return;
+          body.eventUrl = url.trim();
+        }
+        await ideasFetch(`/admin/ideas/${id}`, { method: "PATCH", body, admin: true });
+      }
+      await Promise.all([loadAdminIdeas(), loadIdeas()]);
+    } catch (err) {
+      showToast(err.message || "Couldn't update that idea");
     }
   });
 

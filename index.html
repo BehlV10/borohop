@@ -11,8 +11,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
+  <!-- Ideas board API (Cloudflare Worker in cloudflare/ideas). Empty = board shows as not connected yet. -->
+  <meta name="borohop-ideas-api" content="">
   <meta name="theme-color" content="#0039A6">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body class="view-list">
 <div class="wrap">
@@ -61,7 +63,7 @@
         <button type="button" class="dms-btn" data-mode="past">Past</button>
       </div>
     </div>
-    <p class="controls-gallery-label">📸 Community Photo Gallery</p>
+    <p class="controls-gallery-label" id="controlsViewLabel">📸 Community Photo Gallery</p>
     <div class="search-wrap">
       <input type="search" id="searchBox" placeholder="Search events, neighborhoods, venues…" aria-label="Search events">
       <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search" hidden>×</button>
@@ -69,7 +71,8 @@
     <div class="view-toggle" role="radiogroup" aria-label="View mode">
       <label id="viewListLabel" class="active"><input type="radio" name="viewMode" value="list" checked> List</label>
       <label id="viewMapLabel"><input type="radio" name="viewMode" value="map"> Map</label>
-      <label id="viewGalleryLabel"><input type="radio" name="viewMode" value="gallery"> Gallery</label>
+      <label id="viewGalleryLabel"><input type="radio" name="viewMode" value="gallery"><span class="vt-icon" aria-hidden="true">📸</span><span class="vt-text">Gallery</span></label>
+      <label id="viewIdeasLabel"><input type="radio" name="viewMode" value="ideas"><span class="vt-icon" aria-hidden="true">💡</span><span class="vt-text">Ideas</span></label>
     </div>
   </div>
 
@@ -118,6 +121,7 @@
 
   <!-- Event Results List -->
   <ul class="results" id="results"></ul>
+  <p class="ideas-nudge" id="ideasNudge">Not seeing your kind of hop? <button type="button" class="ideas-nudge-btn" data-open-ideas="suggest">💡 Suggest one</button> or <button type="button" class="ideas-nudge-btn" data-open-ideas="vote">vote on ideas</button></p>
 
   <!-- Map View Container -->
   <div id="mapPane">
@@ -191,6 +195,91 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- Ideas board: suggest an event & vote -->
+  <div id="ideasPane" class="ideas-pane">
+    <div class="ideas-intro">
+      <div>
+        <h2 class="ideas-title">Got an idea for a hop?</h2>
+        <p class="ideas-sub">Suggest an event, then upvote the ones you'd show up for. Organizers turn the favorites into real Meetups.</p>
+      </div>
+      <button type="button" class="pill-btn primary ideas-suggest-btn" id="ideasSuggestBtn">💡 Suggest an event</button>
+    </div>
+
+    <div class="ideas-tabs" role="tablist" aria-label="Sort ideas">
+      <button type="button" class="ideas-tab active" role="tab" aria-selected="true" data-tab="top">🔥 Top</button>
+      <button type="button" class="ideas-tab" role="tab" aria-selected="false" data-tab="new">✨ New</button>
+      <button type="button" class="ideas-tab" role="tab" aria-selected="false" data-tab="planned">📅 Planned</button>
+    </div>
+
+    <div id="ideasMine" class="ideas-mine"></div>
+    <ul id="ideasList" class="ideas-list" aria-live="polite"></ul>
+
+    <section id="ideasAdmin" class="ideas-admin" hidden aria-label="Organizer tools">
+      <div class="ideas-admin-head">
+        <strong>🛠️ Organizer</strong>
+        <button type="button" class="subbar-btn" id="ideasAdminLockBtn">Sign out</button>
+      </div>
+      <ul id="ideasAdminList" class="ideas-list ideas-admin-list"></ul>
+    </section>
+    <p class="ideas-footer"><button type="button" class="subbar-btn" id="ideasOrganizerBtn">Organizer</button></p>
+  </div>
+
+  <!-- Suggest an Event Modal -->
+  <div class="cal-pop ideas-modal" id="ideasSuggestModal" hidden role="dialog" aria-modal="true" aria-labelledby="ideasSuggestTitle">
+    <div class="pop-header">
+      <span class="pop-title" id="ideasSuggestTitle">💡 Suggest an event</span>
+      <button type="button" class="pop-close-btn" data-close-modal aria-label="Close">×</button>
+    </div>
+    <form id="ideasSuggestForm" class="ideas-form" novalidate>
+      <label><span class="lbl">What's the idea? <span class="req">*</span></span>
+        <input type="text" name="title" maxlength="80" required placeholder="e.g. Dumpling crawl in Flushing">
+      </label>
+      <label><span class="lbl">Tell us more <span class="opt">(optional)</span></span>
+        <textarea name="details" maxlength="500" rows="3" placeholder="Where, when, why it'd be fun, rough cost…"></textarea>
+      </label>
+      <div class="ideas-form-row">
+        <label><span class="lbl">Where</span>
+          <select name="borough">
+            <option value="">Anywhere</option>
+            <option>Manhattan</option><option>Brooklyn</option><option>Queens</option>
+            <option>Bronx</option><option>Staten Island</option><option>Outside NYC</option>
+          </select>
+        </label>
+        <label><span class="lbl">Your name <span class="opt">(optional)</span></span>
+          <input type="text" name="name" maxlength="40" placeholder="First name is fine">
+        </label>
+      </div>
+      <label><span class="lbl">Link <span class="opt">(optional)</span></span>
+        <input type="url" name="link" maxlength="300" placeholder="https://… venue, tickets or article">
+      </label>
+      <label class="ideas-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="ideas-form-note">Organizers review suggestions before they appear on the board.</p>
+      <p class="ideas-form-error" id="ideasFormError" hidden></p>
+      <div class="ideas-form-actions">
+        <button type="button" class="subbar-btn" data-close-modal>Cancel</button>
+        <button type="submit" class="pill-btn primary" id="ideasSubmitBtn">Submit idea</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Organizer Sign-in Modal -->
+  <div class="cal-pop ideas-modal" id="ideasAdminModal" hidden role="dialog" aria-modal="true" aria-labelledby="ideasAdminTitle">
+    <div class="pop-header">
+      <span class="pop-title" id="ideasAdminTitle">🛠️ Organizer sign-in</span>
+      <button type="button" class="pop-close-btn" data-close-modal aria-label="Close">×</button>
+    </div>
+    <form id="ideasAdminForm" class="ideas-form">
+      <label><span class="lbl">Organizer passcode</span>
+        <input type="password" name="token" required autocomplete="current-password">
+      </label>
+      <p class="ideas-form-error" id="ideasAdminError" hidden></p>
+      <div class="ideas-form-actions">
+        <button type="button" class="subbar-btn" data-close-modal>Cancel</button>
+        <button type="submit" class="pill-btn primary">Sign in</button>
+      </div>
+    </form>
   </div>
 
   <!-- PDF Modal -->
@@ -274,6 +363,6 @@
 <!-- Feedback Toast Notification -->
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

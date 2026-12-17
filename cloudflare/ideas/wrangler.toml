@@ -1,0 +1,17 @@
+name = "borohop-ideas"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites allowed to call the API from a browser (localhost is always allowed for testing).
+ALLOWED_ORIGINS = "https://behlv10.github.io,https://borohop.org,https://www.borohop.org"
+
+# Create with:  npx wrangler d1 create borohop-ideas   then paste the database_id it prints.
+[[d1_databases]]
+binding = "DB"
+database_name = "borohop-ideas"
+database_id = "REPLACE_WITH_DATABASE_ID"
+
+# Secrets (not committed):
+#   npx wrangler secret put ADMIN_TOKEN   organizer passcode for approving / planning ideas
+#   npx wrangler secret put IP_SALT       any random string; salts the hashed IPs used for rate limits
