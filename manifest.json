@@ -1,7 +1,7 @@
 {
   "name": "Events Finder — NYC & Nearby",
   "short_name": "BoroHop",
-  "description": "NYC boroughs, neighborhoods, and nearby town events. No accounts, no cookies, nothing tracked.",
+  "description": "NYC boroughs, neighborhoods, and nearby town events.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FAFAF7",

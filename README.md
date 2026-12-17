@@ -1,6 +1,6 @@
 # BoroHop (borohop.org) — Modern NYC Events Finder
 
-A modern, fast, zero-tracking NYC event directory for **Borough Hoppers**, completely recreated and supercharged with automated Meetup sync, sharable URLs, PWA offline subway support, and an enhanced user experience.
+A modern, fast NYC event directory for **Borough Hoppers**, completely recreated and supercharged with automated Meetup sync, sharable URLs, PWA offline subway support, and an enhanced user experience.
 
 ---
 
@@ -17,7 +17,7 @@ A modern, fast, zero-tracking NYC event directory for **Borough Hoppers**, compl
 * **Sync alerts (`.github/workflows/sync_health.yml`):** Runs daily and fails if no sync has succeeded in 48 hours or the latest sync failed. The scraper also exits with an error when Meetup returns no events. GitHub emails you about failed runs, so a broken or stalled sync no longer goes unnoticed.
 * **Backup scheduler (`cloudflare/sync-trigger/`):** Optional Cloudflare Worker that triggers both workflows on its own cron, in case GitHub's scheduler stops firing again (as it did on 28 Nov 2026). See its README to deploy.
 
-### 2. Sharability & Personal Utility (100% Zero-Tracking)
+### 2. Sharability & Personal Utility
 * **Shareable Deep Links:** Every filter, search term, category, date mode, and view mode syncs to URL query parameters (e.g. `?q=board+games&mode=upcoming`). Includes a 1-click **🔗 Share** button that copies the clean URL to the clipboard.
 * **Multi-Calendar Support:**
   * **Google Calendar:** Direct 1-click add link.

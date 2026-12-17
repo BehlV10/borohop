@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BoroHop — Borough Hoppers NYC Events</title>
-  <meta name="description" content="NYC boroughs, neighborhoods, and nearby towns. Filter by date, category, location, and expenses. Zero tracking, no accounts, no cookies.">
+  <meta name="description" content="NYC boroughs, neighborhoods, and nearby towns. Food crawls, film nights, board games and weekend trips with the Borough Hoppers Meetup group.">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -12,7 +12,7 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0039A6">
-  <link rel="stylesheet" href="styles.css?v=21">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body class="view-list">
 <div class="wrap">
@@ -37,7 +37,7 @@
       <div class="hero-copy">
         <p class="hero-eyebrow">Borough Hoppers · NYC Meetup group</p>
         <h1>Hop every borough.<span>One meetup at a time.</span></h1>
-        <p class="hero-sub header-sub">Food crawls, film nights, board games, club hopping and weekend getaways with New York's friendliest crew. No accounts, no cookies, nothing tracked.</p>
+        <p class="hero-sub header-sub">Food crawls, film nights, board games, club hopping and weekend getaways with New York's friendliest crew.</p>
         <dl class="hero-stats" id="heroStats" aria-label="Group stats"></dl>
         <div class="hero-ctas">
           <button type="button" class="hero-next" id="heroNextBtn" hidden></button>
@@ -53,45 +53,6 @@
     </nav>
   </header>
 
-  <!-- Quick Filter Preset Chips -->
-  <div class="preset-chips-scroll" role="toolbar" aria-label="Quick filter presets">
-    <button type="button" class="chip active" id="chipAll" data-filter="all">✨ All</button>
-    <button type="button" class="chip" id="chipWeekend" data-filter="weekend">🔥 This Weekend</button>
-    <button type="button" class="chip" id="chipFree" data-filter="free">🆓 Free Only</button>
-    <button type="button" class="chip" id="chipNearMe" data-filter="nearme">📍 Near Me</button>
-    <span class="chip-group" id="categoryChips" role="group" aria-label="Categories"></span>
-    <button type="button" class="chip chip-more-filters" id="toggleFiltersBtn" aria-expanded="false" aria-controls="filtersSection" title="Custom dates, categories, locations &amp; expenses">
-      ⚙️ More Filters <span class="filters-active-count" id="filtersActiveBadge" hidden>0</span> <span class="filters-arrow">▼</span>
-    </button>
-  </div>
-
-  <!-- Filters: 2x2 Grid -->
-  <section class="filters" id="filtersSection" aria-label="Filters">
-    <div class="field">
-      <label id="datesLabel">Dates</label>
-      <button type="button" class="cal-btn" id="datesBtn" aria-labelledby="datesLabel" aria-expanded="false">Any dates</button>
-      <div class="cal-pop" id="datesPop" hidden></div>
-    </div>
-    <div class="field">
-      <label id="typeLabel">Category</label>
-      <button type="button" class="ms-btn" id="typeBtn" aria-labelledby="typeLabel" aria-expanded="false">All categories</button>
-      <div class="ms-pop" id="typePop" hidden></div>
-    </div>
-    <div class="field">
-      <label id="locLabel">Location</label>
-      <button type="button" class="ms-btn" id="locBtn" aria-labelledby="locLabel" aria-expanded="false">All locations</button>
-      <div class="ms-pop" id="locPop" hidden></div>
-    </div>
-    <div class="field">
-      <label id="priceLabel">Expenses</label>
-      <button type="button" class="ms-btn" id="priceBtn" aria-labelledby="priceLabel" aria-expanded="false">All expenses</button>
-      <div class="ms-pop" id="pricePop" hidden></div>
-    </div>
-    <div class="filter-actions" id="filterActions">
-      <button type="button" id="clearAllFiltersBtn">Clear All Filters</button>
-    </div>
-  </section>
-
   <!-- Unified toolbar: timeframe · search · view -->
   <div class="controls-bar" id="toolbarLines">
     <div class="date-mode-row">
@@ -100,6 +61,7 @@
         <button type="button" class="dms-btn" data-mode="past">Past</button>
       </div>
     </div>
+    <p class="controls-gallery-label">📸 Community Photo Gallery</p>
     <div class="search-wrap">
       <input type="search" id="searchBox" placeholder="Search events, neighborhoods, venues…" aria-label="Search events">
       <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search" hidden>×</button>
@@ -110,6 +72,18 @@
       <label id="viewGalleryLabel"><input type="radio" name="viewMode" value="gallery"> Gallery</label>
     </div>
   </div>
+
+  <!-- Quick Filter Preset Chips -->
+  <div class="preset-chips-scroll" role="toolbar" aria-label="Quick filter presets">
+    <button type="button" class="chip active" id="chipAll" data-filter="all">✨ All</button>
+    <button type="button" class="chip" id="chipWeekend" data-filter="weekend">🔥 This Weekend</button>
+    <button type="button" class="chip" id="chipFree" data-filter="free">🆓 Free Only</button>
+    <button type="button" class="chip" id="chipNearMe" data-filter="nearme">📍 Near Me</button>
+    <button type="button" class="chip" id="datesChip" aria-haspopup="dialog" aria-expanded="false" title="Pick specific dates">📅 Dates</button>
+    <span class="chip-group" id="categoryChips" role="group" aria-label="Categories"></span>
+    <span class="chip-group" id="activeFilterChips" role="group" aria-label="Active filters"></span>
+  </div>
+  <div class="cal-pop" id="datesPop" hidden role="dialog" aria-label="Select dates"></div>
 
   <!-- Sub-bar: result count + secondary utilities -->
   <div class="subbar">
@@ -235,8 +209,6 @@
 
   <footer class="site-footer">
     <a href="https://www.meetup.com/borough-hoppers/" target="_blank" rel="noopener">Borough Hoppers on Meetup ↗</a>
-    <span class="footer-sep" aria-hidden="true">·</span>
-    <span>No accounts · No cookies · Zero tracking</span>
     <span class="footer-sep" id="lastUpdatedSep" aria-hidden="true" hidden>·</span>
     <span id="lastUpdated" hidden></span>
   </footer>
@@ -302,6 +274,6 @@
 <!-- Feedback Toast Notification -->
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
