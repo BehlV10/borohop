@@ -12,7 +12,7 @@
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0039A6">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body class="view-list">
 <div class="wrap">
@@ -87,58 +87,57 @@
       <button type="button" class="ms-btn" id="priceBtn" aria-labelledby="priceLabel" aria-expanded="false">All expenses</button>
       <div class="ms-pop" id="pricePop" hidden></div>
     </div>
+    <div class="filter-actions" id="filterActions">
+      <button type="button" id="clearAllFiltersBtn">Clear All Filters</button>
+    </div>
   </section>
 
-  <div class="filter-actions" id="filterActions">
-    <button type="button" id="clearAllFiltersBtn">Clear All Filters</button>
-  </div>
-
-  <!-- Date Mode Segmented Control: Upcoming / Past -->
-  <div class="date-mode-row">
-    <div class="date-mode-segments" role="radiogroup" aria-label="Show events timeframe">
-      <button type="button" class="dms-btn active" data-mode="upcoming">🗓️ Upcoming</button>
-      <button type="button" class="dms-btn" data-mode="past">📜 Past Events</button>
+  <!-- Unified toolbar: timeframe · search · view -->
+  <div class="controls-bar" id="toolbarLines">
+    <div class="date-mode-row">
+      <div class="date-mode-segments" role="radiogroup" aria-label="Show events timeframe">
+        <button type="button" class="dms-btn active" data-mode="upcoming">Upcoming</button>
+        <button type="button" class="dms-btn" data-mode="past">Past</button>
+      </div>
     </div>
-  </div>
-
-  <!-- Search input with quick-clear -->
-  <div class="search-row">
     <div class="search-wrap">
-      <input type="search" id="searchBox" placeholder="Search event titles, neighborhoods, venues, details…" aria-label="Search events">
+      <input type="search" id="searchBox" placeholder="Search events, neighborhoods, venues…" aria-label="Search events">
       <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search" hidden>×</button>
     </div>
+    <div class="view-toggle" role="radiogroup" aria-label="View mode">
+      <label id="viewListLabel" class="active"><input type="radio" name="viewMode" value="list" checked> List</label>
+      <label id="viewMapLabel"><input type="radio" name="viewMode" value="map"> Map</label>
+      <label id="viewGalleryLabel"><input type="radio" name="viewMode" value="gallery"> Gallery</label>
+    </div>
   </div>
 
-  <!-- Toolbar lines -->
-  <div class="toolbar-lines" id="toolbarLines">
-    <div class="toolbar-left">
-      <div class="view-toggle" role="radiogroup" aria-label="View mode">
-        <label id="viewListLabel" class="active"><input type="radio" name="viewMode" value="list" checked> List</label>
-        <label id="viewMapLabel"><input type="radio" name="viewMode" value="map"> Map</label>
-        <label id="viewGalleryLabel"><input type="radio" name="viewMode" value="gallery"> 📸 Gallery</label>
-      </div>
+  <!-- Sub-bar: result count + secondary utilities -->
+  <div class="subbar">
+    <p class="count" id="countLine" aria-live="polite">Loading events…</p>
+    <div class="subbar-tools">
       <label class="images-toggle">
         <input type="checkbox" id="imagesToggle" checked>
         <span id="imagesToggleLabel">Show photos</span>
       </label>
-    </div>
-    <div class="toolbar-right">
-      <p class="tline">Create PDF: 
-        <button type="button" class="linklike" id="pdfFilteredBtn">Filtered</button>, 
-        <button type="button" class="linklike" id="pdfShowAllBtn">Show All</button>
-      </p>
+      <span class="subbar-sep" aria-hidden="true">·</span>
+      <button type="button" class="subbar-btn" id="randomBtn" title="Jump to a random event">🎲 Random</button>
+      <span class="subbar-sep" aria-hidden="true">·</span>
+      <details class="menu pdf-menu" id="pdfMenu">
+        <summary class="subbar-btn" title="Export events as a PDF">PDF ▾</summary>
+        <div class="menu-pop" role="menu">
+          <button type="button" class="linklike menu-item" id="pdfFilteredBtn" role="menuitem">Filtered list</button>
+          <button type="button" class="linklike menu-item" id="pdfShowAllBtn" role="menuitem">All events</button>
+        </div>
+      </details>
     </div>
   </div>
 
-  <p class="count" id="countLine" aria-live="polite">Loading events…</p>
-
-  <!-- Pager -->
-  <div class="pager">
+  <!-- Pager (hidden when everything fits on one page) -->
+  <div class="pager" id="pager" hidden>
     <button type="button" id="prevPageBtn">‹ Prev</button>
     <span id="pagerLabel"></span>
     <span class="page-numbers-group">
       <button type="button" id="backToFiltersBtn" aria-label="Back to filters" title="Back to filters">🏠</button>
-      <button type="button" id="randomBtn" aria-label="Random events" title="Random events">Random</button>
       <button type="button" id="nextPageBtn">Next ›</button>
     </span>
   </div>
@@ -153,6 +152,7 @@
       <span id="mapPagerLabel"></span>
       <span class="page-numbers-group">
         <button type="button" id="mapHomeBtn" aria-label="Back to filters" title="Back to filters">🏠</button>
+        <button type="button" id="mapScopeBtn" hidden>Show All Trips</button>
         <button type="button" id="mapRandomBtn" aria-label="Random event" title="Random event">Random</button>
         <button type="button" id="mapNextBtn">Next event ›</button>
       </span>
@@ -176,7 +176,7 @@
         <button type="submit" class="pill-btn primary" id="galleryUnlockBtn">Unlock Gallery 🔓</button>
       </form>
       <p id="galleryLockError" class="gallery-error" hidden>Incorrect passcode. Please try again.</p>
-      <p class="gallery-hint">💡 Shared in the Meetup event chat or by event hosts. (Default: <code>borohop</code>)</p>
+      <p class="gallery-hint">💡 Shared in the Meetup event chat or by event hosts. (Default:&nbsp;<code>borohop</code>)</p>
     </div>
 
     <!-- Unlocked State View -->
@@ -231,6 +231,15 @@
       <button type="button" id="pdfCancelBtn" style="font:inherit;font-size:12px;background:none;border:none;color:var(--ink-soft);cursor:pointer;">Cancel</button>
       <button type="button" id="pdfConfirmBtn" class="pill-btn primary">Create PDF</button>
     </div>
+  </div><!-- /#pdfModal -->
+
+  <footer class="site-footer">
+    <a href="https://www.meetup.com/borough-hoppers/" target="_blank" rel="noopener">Borough Hoppers on Meetup ↗</a>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>No accounts · No cookies · Zero tracking</span>
+    <span class="footer-sep" id="lastUpdatedSep" aria-hidden="true" hidden>·</span>
+    <span id="lastUpdated" hidden></span>
+  </footer>
 </div><!-- /.wrap -->
 
 <!-- Modal Backdrop Overlay -->
@@ -293,6 +302,6 @@
 <!-- Feedback Toast Notification -->
 <div id="toast" hidden role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

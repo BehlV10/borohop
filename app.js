@@ -302,6 +302,50 @@
     const endStr = `${e.h12}${e.mm}${e.period}`;
     return s.period === e.period ? `${startStr} to ${endStr}` : `${startStr}${s.period} to ${endStr}`;
   }
+  function fmtDayShort(iso) {
+    const [y,m,d] = iso.split("-").map(Number);
+    return new Date(y, m-1, d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+  function fmt12(hhmm) {
+    const t = to12(hhmm);
+    return `${t.h12}${t.mm}${t.period}`;
+  }
+  // A trip or overnight stay: ends on a later day and lasts 12+ hours.
+  // (A 9pm–1am night out also ends "tomorrow" but still reads best as one date.)
+  function isMultiDay(ev) {
+    if (!ev.end || ev.end === ev.start) return false;
+    const [sy,sm,sd] = ev.start.split("-").map(Number);
+    const [ey,em,ed] = ev.end.split("-").map(Number);
+    const [sh,smin] = (ev.startTime || "00:00").split(":").map(Number);
+    const [eh,emin] = (ev.endTime || "23:59").split(":").map(Number);
+    const hours = (new Date(ey, em-1, ed, eh, emin) - new Date(sy, sm-1, sd, sh, smin)) / 3600000;
+    return hours >= 12;
+  }
+  function dateLine(ev) {
+    return isMultiDay(ev) ? `${fmtDayShort(ev.start)} – ${fmtDayShort(ev.end)}` : fmtDayCompact(ev.start);
+  }
+  function timeLine(ev) {
+    if (isMultiDay(ev)) {
+      if (!ev.startTime || !ev.endTime) return "";
+      return `Starts ${fmt12(ev.startTime)} · Ends ${fmt12(ev.endTime)}`;
+    }
+    return timeCell(ev);
+  }
+
+  // forecast.weather.gov only covers the US; Canada trips (Montreal, Quebec City) get Windy instead.
+  function isUSCoord(lat, lng) {
+    if (lat < 24 || lat > 49.4 || lng < -125 || lng > -66.9) return false;
+    // East of the Great Plains the border dips to ~45°N, except for northern Maine.
+    if (lng > -95 && lat > 45.02) return lng > -71.08 && lat < 47.46;
+    return true;
+  }
+  function forecastUrl(ev) {
+    if (!ev.lat || !ev.lng) return null;
+    return isUSCoord(ev.lat, ev.lng)
+      ? `https://forecast.weather.gov/MapClick.php?lat=${ev.lat}&lon=${ev.lng}`
+      : `https://www.windy.com/${ev.lat.toFixed(3)}/${ev.lng.toFixed(3)}`;
+  }
+
   function isUpcoming(ev) {
     const evEnd = ev.end || ev.start;
     if (evEnd > todayISO) return true;
@@ -1123,7 +1167,10 @@
     }
     renderList(list);
     recomputePageBreaks();
-    goToPage(0);
+    // Only pull the view back to the first card if the user had scrolled past it;
+    // otherwise (e.g. first load, or filtering from the top) leave the hero in view.
+    const resultsTop = document.getElementById("results")?.getBoundingClientRect().top ?? 0;
+    goToPage(0, { scroll: resultsTop < 0 });
   }
 
   /* ============ Card Generation & Rendering ============ */
@@ -1217,10 +1264,10 @@
     `;
 
     const weather = getWeatherForEvent(ev);
-    const miniWeather = (!isPast && weather) ? `<span class="date-weather" title="${escapeAttr(weather.tooltip)}"> ${weather.emoji} ${weather.tempMax}°</span>` : "";
+    const miniWeather = (!isPast && weather) ? weatherBadgeHtml(ev, weather) : "";
     const dateTime = `
-      <div class="l2">${fmtDayCompact(ev.start)}${miniWeather}</div>
-      <div class="l2b">${timeCell(ev)}</div>
+      <div class="l2">${escapeAttr(dateLine(ev))}${miniWeather}</div>
+      <div class="l2b">${escapeAttr(timeLine(ev))}</div>
     `;
 
     const where = `
@@ -1257,10 +1304,9 @@
       const displayAvatars = (ev.attendees || []).slice(0, 5).map(a => {
         const photo = a.photo || "";
         const name = escapeAttr(a.name || "Member");
-        if (photo) {
-          return `<img class="attendee-avatar" src="${escapeAttr(photo)}" alt="${name}" title="${name}" referrerpolicy="no-referrer" loading="lazy">`;
-        }
-        return `<span class="attendee-avatar" title="${name}" style="display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink-soft);background:var(--line);">${name.charAt(0)}</span>`;
+        // Colored initial underneath; the photo fades in over it once loaded (and is dropped if it fails).
+        const img = photo ? `<img src="${escapeAttr(photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : "";
+        return `<span class="attendee-avatar" title="${name}" style="--avatar-hue:${avatarHue(a.name || "")}">${escapeAttr((a.name || "M").trim().charAt(0).toUpperCase())}${img}</span>`;
       }).join("");
 
       const countLabel = rsvps > 0 ? `${rsvps} going` : `${ev.attendees.length} going`;
@@ -1278,30 +1324,27 @@
     // Action links
     const gmapsUrl = googleMapsDirectionsUrl(ev);
     const rsvpText = isPast ? "Link to Event" : "Link to RSVP";
-    const weatherUrl = (ev.lat && ev.lng) ? `https://forecast.weather.gov/MapClick.php?lat=${ev.lat}&lon=${ev.lng}` : null;
     const album = (GALLERY_ALBUMS || []).find(a => a.eventId === ev.id);
     const galleryBtnHtml = album
       ? `<button type="button" class="pill-btn event-gallery-btn" data-album-id="${escapeAttr(album.id)}" title="View photo album for this event">📸 Photos (${(album.photos || []).length}) ↗</button>`
       : "";
 
-    // Live weather forecast badge/pill
-    const weatherPillHtml = (!isPast && weatherUrl) ? (
-      weather
-        ? `<a class="pill-btn weather-pill" href="${weatherUrl}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(weather.tooltip)}" data-ev-id="${ev.id}"><span class="weather-icon">${weather.emoji}</span> <span class="weather-temp">${weather.tempMax}°F</span></a>`
-        : `<a class="pill-btn weather-pill" href="${weatherUrl}" target="_blank" rel="noopener noreferrer" title="View weather forecast" data-ev-id="${ev.id}"><span class="weather-icon">🌤️</span> <span class="weather-temp">Forecast</span></a>`
-    ) : "";
+    const calendarMenu = !isPast ? `
+      <details class="menu cal-menu">
+        <summary class="pill-btn" title="Add this event to your calendar">📅 Add to Calendar ▾</summary>
+        <div class="menu-pop" role="menu">
+          <a class="menu-item" role="menuitem" href="${googleCalendarUrl(ev)}" target="_blank" rel="noopener noreferrer">Google Calendar ↗</a>
+          <button type="button" class="menu-item ics-btn" role="menuitem" data-ev-id="${ev.id}" title="Download an .ics file for Apple, Outlook, Thunderbird or Android calendars">Apple / Outlook (.ics)</button>
+        </div>
+      </details>` : "";
 
     const actions = `
       <div class="action-links">
         <a class="pill-btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">🗺️ Directions</a>
-        ${weatherPillHtml}
-        ${!isPast ? `
-          <a class="pill-btn" href="${googleCalendarUrl(ev)}" target="_blank" rel="noopener noreferrer">📅 Google Cal</a>
-          <button type="button" class="pill-btn ics-btn" data-ev-id="${ev.id}" title="Download .ics file for Outlook, Apple, Thunderbird, or Android calendar">📆 Outlook / iCal</button>
-        ` : ''}
+        ${calendarMenu}
         ${galleryBtnHtml}
-        ${ev.rsvpUrl ? `<a class="pill-btn primary" href="${ev.rsvpUrl}" target="_blank" rel="noopener noreferrer">${rsvpText} ↗</a>` : ''}
         <button type="button" class="pill-btn share-event-btn" data-ev-id="${ev.id}" title="Copy direct link to this event">🔗 Share</button>
+        ${ev.rsvpUrl ? `<a class="pill-btn primary" href="${ev.rsvpUrl}" target="_blank" rel="noopener noreferrer">${rsvpText} ↗</a>` : ''}
       </div>
     `;
 
@@ -1356,6 +1399,8 @@
     // Attach .ics calendar download buttons
     resultsEl.querySelectorAll(".ics-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        const menu = btn.closest("details");
+        if (menu) menu.open = false;
         const id = Number(btn.dataset.evId);
         const ev = ALL_EVENTS.find(e => e.id === id);
         if (ev) downloadIcsFile(ev);
@@ -1417,19 +1462,21 @@
   }
   function totalPages() { return Math.max(1, pageBreaks.length); }
 
+  const pagerEl = document.getElementById("pager");
   function updatePager() {
     const tp = totalPages();
+    if (pagerEl) pagerEl.hidden = tp <= 1;
     if (pagerLabel) pagerLabel.textContent = `Page ${pageIndex + 1} of ${tp}`;
     if (prevBtn) prevBtn.disabled = pageIndex <= 0;
     if (nextBtn) nextBtn.disabled = pageIndex >= tp - 1;
   }
 
-  function goToPage(idx) {
+  function goToPage(idx, { scroll = true } = {}) {
     const tp = totalPages();
     pageIndex = Math.max(0, Math.min(idx, tp - 1));
     const rows = document.querySelectorAll("#results .row");
     const target = rows[pageBreaks[pageIndex]];
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target && scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
     updatePager();
   }
 
@@ -1493,10 +1540,36 @@
     });
   }
 
+  const NYC_CENTER = { lat: 40.73, lng: -73.98 };
+  const FAR_TRIP_MILES = 100;
+  let mapScope = "nyc"; // "nyc" | "all" — only matters when far-away trips are in the list
+  let mapLastList = [];
+
+  // Pins that share (nearly) the same spot get fanned out in a small circle so each stays clickable.
+  function spreadOverlaps(events) {
+    const groups = new Map();
+    events.forEach(ev => {
+      const key = `${ev.lat.toFixed(3)},${ev.lng.toFixed(3)}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(ev);
+    });
+    const pos = new Map();
+    groups.forEach(group => {
+      group.forEach((ev, i) => {
+        if (group.length === 1) { pos.set(ev, [ev.lat, ev.lng]); return; }
+        const angle = (2 * Math.PI * i) / group.length;
+        const r = 0.0009 + 0.0002 * group.length; // ~100m+
+        pos.set(ev, [ev.lat + r * Math.sin(angle), ev.lng + (r * Math.cos(angle)) / Math.cos(ev.lat * Math.PI / 180)]);
+      });
+    });
+    return pos;
+  }
+
   function renderMapPins(list) {
     if (!mapInstance) return;
     mapMarkers.forEach(m => mapInstance.removeLayer(m));
     mapMarkers = [];
+    mapLastList = list;
 
     const withCoords = list.filter(e => e.lat && e.lng);
     if (!withCoords.length) {
@@ -1504,27 +1577,44 @@
       return;
     }
 
+    const isFar = ev => haversineMiles(NYC_CENTER.lat, NYC_CENTER.lng, ev.lat, ev.lng) > FAR_TRIP_MILES;
+    const near = withCoords.filter(ev => !isFar(ev));
+    const mixed = near.length > 0 && near.length < withCoords.length;
+    const scopeBtn = document.getElementById("mapScopeBtn");
+    if (scopeBtn) {
+      scopeBtn.hidden = !mixed;
+      const farCount = withCoords.length - near.length;
+      scopeBtn.textContent = mapScope === "nyc" ? `✈️ Show All Trips (${farCount})` : "🗽 Focus NYC";
+      scopeBtn.onclick = () => {
+        mapScope = mapScope === "nyc" ? "all" : "nyc";
+        renderMapPins(mapLastList);
+      };
+    }
+
+    const positions = spreadOverlaps(withCoords);
     const bounds = L.latLngBounds();
+    const fitTo = (mixed && mapScope === "nyc") ? near : withCoords;
 
     withCoords.forEach((ev, idx) => {
       const emoji = typeEmoji(primaryType(ev));
       const icon = L.divIcon({
         className: "custom-map-pin",
-        html: `<div style="background:#fff;border:2px solid var(--ink);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-size:16px;">${emoji}</div>`,
+        html: `<div class="map-pin-dot">${emoji}</div>`,
         iconSize: [32, 32],
         iconAnchor: [16, 16]
       });
 
-      const marker = L.marker([ev.lat, ev.lng], { icon }).addTo(mapInstance);
+      const marker = L.marker(positions.get(ev), { icon }).addTo(mapInstance);
       marker.on("click", () => {
         selectMapEvent(idx, withCoords);
       });
       mapMarkers.push(marker);
-      bounds.extend([ev.lat, ev.lng]);
+      if (fitTo.includes(ev)) bounds.extend(positions.get(ev));
     });
 
     mapInstance.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
-    selectMapEvent(0, withCoords);
+    // Start on the first event inside the focused area so the initial pan doesn't leave NYC.
+    selectMapEvent(Math.max(0, withCoords.indexOf(fitTo[0])), withCoords, { pan: false });
 
     // Map pager handlers
     const mapPrev = document.getElementById("mapPrevBtn");
@@ -1540,7 +1630,7 @@
     };
   }
 
-  function selectMapEvent(idx, list) {
+  function selectMapEvent(idx, list, { pan = true } = {}) {
     if (!list.length) return;
     mapIndex = Math.max(0, Math.min(idx, list.length - 1));
     const ev = list[mapIndex];
@@ -1553,14 +1643,19 @@
     if (prev) prev.disabled = mapIndex <= 0;
     if (next) next.disabled = mapIndex >= list.length - 1;
 
-    if (mapInstance && ev.lat && ev.lng) {
-      mapInstance.panTo([ev.lat, ev.lng], { animate: true });
+    if (pan && mapInstance && ev.lat && ev.lng) {
+      const marker = mapMarkers[mapIndex];
+      mapInstance.panTo(marker ? marker.getLatLng() : [ev.lat, ev.lng], { animate: true });
     }
 
     const info = document.getElementById("mapSelectedInfo");
     if (info) {
       info.innerHTML = `<ul class="results" style="margin-top:0;">${buildRowHtml(ev)}</ul>`;
-      info.querySelectorAll(".ics-btn").forEach(b => b.addEventListener("click", () => downloadIcsFile(ev)));
+      info.querySelectorAll(".ics-btn").forEach(b => b.addEventListener("click", () => {
+        const menu = b.closest("details");
+        if (menu) menu.open = false;
+        downloadIcsFile(ev);
+      }));
       info.querySelectorAll(".attendees-btn").forEach(b => b.addEventListener("click", () => openAttendeesModal(ev)));
     }
   }
@@ -1759,6 +1854,16 @@
     }
   });
 
+  /* ============ Small dropdown menus (<details class="menu">) ============ */
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll("details.menu[open]").forEach(d => {
+      if (!d.contains(e.target)) d.open = false;
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.querySelectorAll("details.menu[open]").forEach(d => { d.open = false; });
+  });
+
   /* ============ PDF Export Feature ============ */
   function loadJsPDF() {
     if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
@@ -1774,11 +1879,14 @@
   const pdfModal = document.getElementById("pdfModal");
   let pdfMode = "filtered"; // "filtered" | "all"
 
+  const pdfMenu = document.getElementById("pdfMenu");
   document.getElementById("pdfFilteredBtn")?.addEventListener("click", () => {
+    if (pdfMenu) pdfMenu.open = false;
     pdfMode = "filtered";
     pdfModal.hidden = false;
   });
   document.getElementById("pdfShowAllBtn")?.addEventListener("click", () => {
+    if (pdfMenu) pdfMenu.open = false;
     pdfMode = "all";
     pdfModal.hidden = false;
   });
@@ -1828,7 +1936,7 @@
         doc.setFont("helvetica", "normal");
         doc.setFontSize(10);
         doc.setTextColor(60);
-        doc.text(`When: ${fmtDayCompact(ev.start)} ${timeCell(ev)}`, 50, y);
+        doc.text(`When: ${dateLine(ev)} ${timeLine(ev)}`, 50, y);
         y += 14;
         doc.text(`Where: ${ev.locationName ? ev.locationName + ' - ' : ''}${ev.address}`, 50, y);
         y += 14;
@@ -1965,7 +2073,7 @@
 
     let tooltip = `${info.label} • High ${tempMax}°F / Low ${tempMin}°F`;
     if (precip !== null && precip > 0) tooltip += ` • ${precip}% Rain`;
-    tooltip += ` • NWS details ↗`;
+    tooltip += isUSCoord(ev.lat, ev.lng) ? ` • NWS forecast ↗` : ` • Windy forecast ↗`;
 
     return {
       code,
@@ -1978,18 +2086,17 @@
     };
   }
 
+  // Inline forecast badge beside the date; links to the full forecast for that spot.
+  function weatherBadgeHtml(ev, weather) {
+    const url = forecastUrl(ev);
+    const inner = `${weather.emoji} ${weather.tempMax}°`;
+    return url
+      ? `<a class="date-weather" href="${url}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(weather.tooltip)}" aria-label="Forecast: ${escapeAttr(weather.tooltip)}">${inner}</a>`
+      : `<span class="date-weather" title="${escapeAttr(weather.tooltip)}">${inner}</span>`;
+  }
+
   function updateRenderedWeather() {
-    document.querySelectorAll(".weather-pill[data-ev-id]").forEach(el => {
-      const id = Number(el.dataset.evId);
-      const ev = ALL_EVENTS.find(e => e.id === id);
-      if (ev) {
-        const weather = getWeatherForEvent(ev);
-        if (weather) {
-          el.title = weather.tooltip;
-          el.innerHTML = `<span class="weather-icon">${weather.emoji}</span> <span class="weather-temp">${weather.tempMax}°F</span>`;
-        }
-      }
-    });
+    if (dateMode === "past") return;
     document.querySelectorAll(".row[data-id]").forEach(row => {
       const id = Number(row.dataset.id);
       const ev = ALL_EVENTS.find(e => e.id === id);
@@ -1997,15 +2104,24 @@
         const weather = getWeatherForEvent(ev);
         const l2 = row.querySelector(".l2");
         if (weather && l2 && !l2.querySelector(".date-weather")) {
-          const span = document.createElement("span");
-          span.className = "date-weather";
-          span.title = weather.tooltip;
-          span.textContent = ` ${weather.emoji} ${weather.tempMax}°`;
-          l2.appendChild(span);
+          l2.insertAdjacentHTML("beforeend", weatherBadgeHtml(ev, weather));
         }
       }
     });
   }
+
+  function avatarHue(name) {
+    let h = 0;
+    for (const ch of String(name)) h = (h * 31 + ch.codePointAt(0)) % 360;
+    return h;
+  }
+  // Attendee photos: reveal once loaded, drop on error so the colored initial shows through.
+  document.addEventListener("load", (e) => {
+    if (e.target.matches?.(".attendee-avatar img")) e.target.classList.add("loaded");
+  }, true);
+  document.addEventListener("error", (e) => {
+    if (e.target.matches?.(".attendee-avatar img")) e.target.remove();
+  }, true);
 
   async function loadWeatherForecasts() {
     const today = new Date().toISOString().slice(0, 10);
@@ -2058,6 +2174,7 @@
       ]);
       if (!resp.ok) throw new Error("Could not load data/events.json");
       ALL_EVENTS = await resp.json();
+      showLastUpdated(resp.headers.get("Last-Modified"));
     } catch (e) {
       console.warn("Fetch failed, falling back to empty:", e);
       ALL_EVENTS = [];
@@ -2077,6 +2194,17 @@
       focusEvent(Number(targetEventId), 400);
     }
     renderHero();
+  }
+
+  function showLastUpdated(header) {
+    const el = document.getElementById("lastUpdated");
+    const when = header ? new Date(header) : null;
+    if (!el || !when || isNaN(when)) return;
+    el.textContent = `Events updated ${when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+    el.title = when.toLocaleString();
+    el.hidden = false;
+    const sep = document.getElementById("lastUpdatedSep");
+    if (sep) sep.hidden = false;
   }
 
   /* Scroll to one event's card, switching Upcoming/Past and clearing filters if it is hidden. */
@@ -2172,13 +2300,21 @@
 
     const collage = document.getElementById("heroCollage");
     if (collage) {
+      // Prefer real group photos (gallery album covers) over text-heavy Meetup flyers.
+      // Albums are members-only, so their covers are used only once this browser has unlocked the gallery.
       const seen = new Set();
-      const picks = [...upcoming.slice(0, 2), ...past.sort(byTime).reverse()]
-        .filter(ev => ev.customImage && !seen.has(ev.customImage) && seen.add(ev.customImage))
-        .slice(0, 5);
-      collage.innerHTML = picks.map((ev, i) => `
+      const fromGallery = (isGalleryUnlocked() ? (GALLERY_ALBUMS || []) : [])
+        .map(a => ({ ev: ALL_EVENTS.find(e => e.id === a.eventId), img: a.coverPhoto }))
+        .filter(p => p.ev && p.img);
+      const fromEvents = [...upcoming.slice(0, 1), ...past.sort(byTime).reverse()]
+        .filter(ev => ev.customImage)
+        .map(ev => ({ ev, img: thumbUrl(ev.customImage) }));
+      const picks = [...fromGallery, ...fromEvents]
+        .filter(p => !seen.has(p.ev.id) && !seen.has(p.img) && seen.add(p.ev.id) && seen.add(p.img))
+        .slice(0, 3);
+      collage.innerHTML = picks.map(({ ev, img }, i) => `
         <button type="button" class="polaroid p${i}" data-id="${ev.id}" title="${escapeAttr(ev.name)}">
-          <img src="${escapeAttr(thumbUrl(ev.customImage))}" alt="" referrerpolicy="no-referrer">
+          <img src="${escapeAttr(img)}" alt="" referrerpolicy="no-referrer">
           <span>${escapeAttr(stripEmoji(ev.name))}</span>
         </button>`).join("");
       collage.querySelectorAll(".polaroid").forEach(b => b.addEventListener("click", () => focusEvent(Number(b.dataset.id))));
