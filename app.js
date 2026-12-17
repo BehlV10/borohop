@@ -68,7 +68,10 @@
   }
   function updateSavedCountBadge() {
     const el = document.getElementById("savedCountBadge");
-    if (el) el.textContent = getSavedEventKeys().size;
+    if (!el) return;
+    const keys = getSavedEventKeys();
+    // Once data is loaded, count only saved events that still exist
+    el.textContent = ALL_EVENTS.length ? ALL_EVENTS.filter(ev => keys.has(eventKey(ev))).length : keys.size;
   }
 
   /* ============ Dark Mode Theme ============ */
@@ -1005,6 +1008,7 @@
       document.querySelectorAll(".dms-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       dateMode = btn.dataset.mode === "past" ? "past" : "upcoming";
+      filterSavedActive = false; // picking a timeframe leaves the Saved list
       applyFilters();
       updateUrlState();
     });
@@ -1106,14 +1110,16 @@
     const prices = priceMulti.values;
     const locs = locMulti.values;
 
+    document.body.classList.toggle("saved-mode", filterSavedActive);
+
     lastFiltered = ALL_EVENTS.filter(ev => {
+      // Saved is "my list": every saved event, past or upcoming, ignoring other filters except search
+      if (filterSavedActive) return isSaved(ev) && matchesSearch(ev);
+
       // Date mode (Upcoming vs Past)
       const upcoming = isUpcoming(ev);
       if (dateMode === "upcoming" && !upcoming) return false;
       if (dateMode === "past" && upcoming) return false;
-
-      // Saved filter
-      if (filterSavedActive && !isSaved(ev)) return false;
 
       // Specific dates picker
       if (selDates.size > 0) {
@@ -1163,6 +1169,12 @@
       lastFiltered.sort((a, b) => {
         const ka = (a.start || "") + "T" + (a.startTime || "00:00");
         const kb = (b.start || "") + "T" + (b.startTime || "00:00");
+        if (filterSavedActive) {
+          // Upcoming saved events first (soonest first), then past ones (most recent first)
+          const ua = isUpcoming(a), ub = isUpcoming(b);
+          if (ua !== ub) return ua ? -1 : 1;
+          return ua ? ka.localeCompare(kb) : kb.localeCompare(ka);
+        }
         return dateMode === "upcoming" ? ka.localeCompare(kb) : kb.localeCompare(ka);
       });
     }
@@ -1181,7 +1193,12 @@
       const modeLabel = dateMode === "past" ? "past" : "upcoming";
       const freeCount = list.filter(e => e.price === 0).length;
       const freeTag = freeCount > 0 ? ` • ${freeCount} Free` : "";
-      countEl.textContent = `Showing ${list.length} ${modeLabel} event${list.length === 1 ? "" : "s"}${freeTag}`;
+      if (filterSavedActive) {
+        const up = list.filter(isUpcoming).length;
+        countEl.textContent = `⭐ ${list.length} saved event${list.length === 1 ? "" : "s"}${list.length ? ` • ${up} upcoming` : ""}`;
+      } else {
+        countEl.textContent = `Showing ${list.length} ${modeLabel} event${list.length === 1 ? "" : "s"}${freeTag}`;
+      }
     }
     renderList(list);
     recomputePageBreaks();
@@ -1413,6 +1430,15 @@
     const resultsEl = document.getElementById("results");
     if (!resultsEl) return;
 
+    if (list.length === 0 && filterSavedActive) {
+      resultsEl.innerHTML = `
+        <li class="empty">
+          <strong>${searchText ? "No saved events match your search." : "No saved events yet."}</strong>
+          Tap the ☆ on any event to keep it here. Saved events stay on this device only.
+        </li>
+      `;
+      return;
+    }
     if (list.length === 0) {
       resultsEl.innerHTML = `
         <li class="empty">

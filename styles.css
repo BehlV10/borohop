@@ -2080,3 +2080,6 @@ header.hero .hero-sub {
   text-align: center;
 }
 .chip.active .chip-count { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+/* Saved mode shows past and upcoming together, so the Upcoming/Past toggle is inactive */
+body.saved-mode .date-mode-segments { opacity: 0.45; }
