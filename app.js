@@ -1,6 +1,6 @@
 /**
  * BoroHop — Modern NYC Events Finder
- * Standalone, privacy-first, zero-tracking web application.
+ * Static web app for the Borough Hoppers Meetup group.
  */
 (function() {
   "use strict";
@@ -489,9 +489,11 @@
     const chipNearMe = document.getElementById("chipNearMe");
     if (chipNearMe) chipNearMe.classList.toggle("active", filterNearMeActive);
     if (chipFree) chipFree.classList.toggle("active", priceMulti.values.size === 1 && priceMulti.values.has("free"));
-    if (chipWeekend) chipWeekend.classList.toggle("active", datesPicker.selected.size > 0);
+    if (chipWeekend) chipWeekend.classList.toggle("active", datesPicker.isWeekend());
+    datesPicker.refreshLabel();
 
     renderCategoryChips();
+    renderActiveFilterChips();
 
     const anyPresetActive = filterNearMeActive || (priceMulti.values.size > 0) || (typeMulti.values.size > 0) || (locMulti.values.size > 0) || (datesPicker.selected.size > 0) || Boolean(searchText);
     if (chipAll) chipAll.classList.toggle("active", !anyPresetActive);
@@ -518,6 +520,34 @@
       wrap.innerHTML = html;
       wrap.querySelectorAll("[data-group]").forEach(b => b.addEventListener("click", () => toggleCategoryGroup && toggleCategoryGroup(b.dataset.group)));
     }
+  }
+
+  /* Removable chips for filters with no chip of their own: boroughs (from the hero line or a link),
+     price ranges other than Free, and multi-category picks from old shared links. */
+  function renderActiveFilterChips() {
+    const wrap = document.getElementById("activeFilterChips");
+    if (!wrap) return;
+    const items = [];
+    locMulti.values.forEach(v => items.push({ kind: "loc", v, label: `📍 ${v}` }));
+    if (!(priceMulti.values.size === 1 && priceMulti.values.has("free"))) {
+      priceMulti.values.forEach(v => {
+        const b = PRICE_BUCKETS.find(x => x.value === v);
+        if (b) items.push({ kind: "price", v, label: `💲 ${b.label}` });
+      });
+    }
+    if (typeMulti.values.size > 1) {
+      typeMulti.values.forEach(v => { const g = GROUP_BY_KEY[v]; if (g) items.push({ kind: "type", v, label: `${g.emoji} ${g.label}` }); });
+    }
+    const html = items.map(it => `<button type="button" class="chip active chip-removable" data-kind="${it.kind}" data-v="${escapeAttr(it.v)}" aria-label="Remove filter ${escapeAttr(it.label)}">${escapeAttr(it.label)} <span aria-hidden="true">×</span></button>`).join("");
+    if (wrap._html === html) return;
+    wrap._html = html;
+    wrap.innerHTML = html;
+    wrap.querySelectorAll(".chip-removable").forEach(b => b.addEventListener("click", () => {
+      const set = { loc: locMulti, price: priceMulti, type: typeMulti }[b.dataset.kind];
+      set.values.delete(b.dataset.v);
+      applyFilters();
+      updateUrlState();
+    }));
   }
 
   function initPresetChips() {
@@ -617,8 +647,12 @@
   }
 
   /* ============ Multi-Select Component ============ */
+  // With no btn/pop it runs headless: just the selection, driven by chips, hero stations and URL params.
   function makeMultiSelect({ btn, pop, title, allLabel, sections, onChange }) {
     const selected = new Set();
+    if (!btn || !pop) {
+      return { get values() { return selected; }, clear() { selected.clear(); }, refreshLabel() {} };
+    }
 
     function refreshLabel() {
       if (selected.size === 0) {
@@ -719,19 +753,8 @@
     let currentYear = todayObj.getFullYear();
     let currentMonth = todayObj.getMonth();
 
-    function refreshLabel() {
-      if (selected.size === 0) {
-        btn.textContent = "Any dates";
-      } else if (selected.size <= 2) {
-        const sorted = [...selected].sort();
-        btn.textContent = sorted.map(fmtDayCompact).join(", ");
-      } else {
-        btn.textContent = `${selected.size} days selected`;
-      }
-    }
-
-    function selectWeekend() {
-      selected.clear();
+    function weekendDates() {
+      const out = [];
       let d = new Date();
       // find next Friday (or today if Fri/Sat/Sun)
       while (d.getDay() !== 5) {
@@ -740,8 +763,31 @@
       for (let i = 0; i < 3; i++) {
         const cd = new Date(d);
         cd.setDate(cd.getDate() + i);
-        selected.add(ymd(cd.getFullYear(), cd.getMonth(), cd.getDate()));
+        out.push(ymd(cd.getFullYear(), cd.getMonth(), cd.getDate()));
       }
+      return out;
+    }
+    function isWeekend() {
+      const wk = weekendDates();
+      return selected.size === wk.length && wk.every(d => selected.has(d));
+    }
+
+    // The Dates chip: "📅 Dates" until a custom pick, then the picked days. The weekend preset has its own chip.
+    function refreshLabel() {
+      const custom = selected.size > 0 && !isWeekend();
+      btn.classList.toggle("active", custom);
+      if (!custom) {
+        btn.textContent = "📅 Dates";
+      } else if (selected.size <= 2) {
+        btn.textContent = "📅 " + [...selected].sort().map(fmtDayShort).join(", ");
+      } else {
+        btn.textContent = `📅 ${selected.size} days`;
+      }
+    }
+
+    function selectWeekend() {
+      selected.clear();
+      weekendDates().forEach(d => selected.add(d));
       refreshLabel();
       showToast("Selected this coming weekend");
     }
@@ -902,26 +948,24 @@
       get selected() { return selected; },
       clear() { selected.clear(); refreshLabel(); },
       selectWeekend,
+      isWeekend,
       refreshLabel
     };
   }
 
   /* ============ Filter Initialization ============ */
-  const applyFiltersBtnEl = document.getElementById("applyFiltersBtn");
-  const clearAllFiltersBtnEl = document.getElementById("clearAllFiltersBtn");
-  function markFiltersPending() {
-    if (applyFiltersBtnEl) applyFiltersBtnEl.classList.add("has-pending");
-  }
+  const applyFiltersBtnEl = null; // the old filter drawer's Apply button; kept so preset handlers stay simple
+  function markFiltersPending() {}
 
   const datesPicker = makeDateRangeCalendar({
-    btn: document.getElementById("datesBtn"),
+    btn: document.getElementById("datesChip"),
     pop: document.getElementById("datesPop"),
     onChange: markFiltersPending
   });
 
   const typeMulti = makeMultiSelect({
-    btn: document.getElementById("typeBtn"),
-    pop: document.getElementById("typePop"),
+    btn: null,
+    pop: null,
     title: "Categories",
     allLabel: "All categories",
     onChange: markFiltersPending,
@@ -938,8 +982,8 @@
     { value: "u100", label: "Under $100", test: p => p < 100 }
   ];
   const priceMulti = makeMultiSelect({
-    btn: document.getElementById("priceBtn"),
-    pop: document.getElementById("pricePop"),
+    btn: null,
+    pop: null,
     title: "Expenses",
     allLabel: "All expenses",
     onChange: markFiltersPending,
@@ -950,8 +994,8 @@
 
   const BOROUGHS = ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island", "Outside NYC"];
   const locMulti = makeMultiSelect({
-    btn: document.getElementById("locBtn"),
-    pop: document.getElementById("locPop"),
+    btn: null,
+    pop: null,
     title: "Locations",
     allLabel: "All locations",
     onChange: markFiltersPending,
@@ -959,30 +1003,6 @@
       items: BOROUGHS.map(b => ({ value: b, label: b }))
     }]
   });
-
-  if (applyFiltersBtnEl) {
-    applyFiltersBtnEl.addEventListener("click", () => {
-      applyFiltersBtnEl.classList.remove("has-pending");
-      applyFilters();
-      updateUrlState();
-    });
-  }
-
-  if (clearAllFiltersBtnEl) {
-    clearAllFiltersBtnEl.addEventListener("click", () => {
-      datesPicker.clear();
-      typeMulti.clear();
-      locMulti.clear();
-      priceMulti.clear();
-      searchText = "";
-      filterNearMeActive = false;
-      document.querySelectorAll(".chip:not(.chip-more-filters)").forEach(c => c.classList.remove("active"));
-      document.getElementById("searchBox").value = "";
-      applyFiltersBtnEl?.classList.remove("has-pending");
-      applyFilters();
-      updateUrlState();
-    });
-  }
 
   /* ============ Date Mode Segmented Control (Upcoming / Past) ============ */
   document.querySelectorAll(".dms-btn").forEach(btn => {
@@ -994,41 +1014,6 @@
       updateUrlState();
     });
   });
-
-  /* ============ Mobile Filters Drawer Toggle ============ */
-  const toggleFiltersBtn = document.getElementById("toggleFiltersBtn");
-  const filtersSection = document.getElementById("filtersSection");
-  const filterActions = document.getElementById("filterActions");
-  const filtersActiveBadge = document.getElementById("filtersActiveBadge");
-
-  function updateActiveFilterBadge() {
-    let count = 0;
-    if (datesPicker && datesPicker.selected && datesPicker.selected.size > 0) count++;
-    if (typeMulti && typeMulti.values && typeMulti.values.size > 0) count += typeMulti.values.size;
-    if (locMulti && locMulti.values && locMulti.values.size > 0) count += locMulti.values.size;
-    if (priceMulti && priceMulti.values && priceMulti.values.size > 0) count += priceMulti.values.size;
-
-    if (filtersActiveBadge) {
-      if (count > 0) {
-        filtersActiveBadge.textContent = count;
-        filtersActiveBadge.hidden = false;
-      } else {
-        filtersActiveBadge.hidden = true;
-      }
-    }
-    if (toggleFiltersBtn) {
-      toggleFiltersBtn.classList.toggle("has-active", count > 0);
-    }
-  }
-
-  if (toggleFiltersBtn && filtersSection) {
-    toggleFiltersBtn.addEventListener("click", () => {
-      const isOpen = filtersSection.classList.toggle("is-open");
-      filterActions?.classList.toggle("is-open", isOpen);
-      toggleFiltersBtn.classList.toggle("is-open", isOpen);
-      toggleFiltersBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-  }
 
   /* ============ Search Input with Quick-Clear ============ */
   const searchBox = document.getElementById("searchBox");
@@ -1149,7 +1134,6 @@
       });
     }
 
-    updateActiveFilterBadge();
     updatePresetChipsUI();
     displayList(lastFiltered);
     if (document.body.classList.contains("view-map")) {
@@ -1483,7 +1467,7 @@
   if (prevBtn) prevBtn.addEventListener("click", () => goToPage(pageIndex - 1));
   if (nextBtn) nextBtn.addEventListener("click", () => goToPage(pageIndex + 1));
   document.getElementById("backToFiltersBtn")?.addEventListener("click", () => {
-    document.querySelector(".filters")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.querySelector(".preset-chips-scroll")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   document.getElementById("randomBtn")?.addEventListener("click", () => {
@@ -1626,7 +1610,7 @@
     if (mapNext) mapNext.onclick = () => selectMapEvent(mapIndex + 1, withCoords);
     if (mapRandom) mapRandom.onclick = () => selectMapEvent(Math.floor(Math.random() * withCoords.length), withCoords);
     if (mapHome) mapHome.onclick = () => {
-      document.querySelector(".filters")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector(".preset-chips-scroll")?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
   }
 

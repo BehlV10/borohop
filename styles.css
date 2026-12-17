@@ -124,9 +124,10 @@ header h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 4px 0 10px;
-  margin-bottom: 4px;
+  padding: 6px 0 6px;
 }
+.chip-removable span { font-size: 13px; line-height: 1; opacity: 0.8; }
+.chip-removable:hover span { opacity: 1; }
 @media (max-width: 640px) {
   .preset-chips-scroll {
     flex-wrap: nowrap;
@@ -161,92 +162,6 @@ header h1 {
   border-color: var(--ink);
 }
 
-/* Filters: 2x2 grid */
-.filters {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  padding: 9px;
-  border-radius: var(--radius-sm);
-}
-.field {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.field label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
-}
-.cal-btn, .ms-btn {
-  font: inherit;
-  font-size: 11.5px;
-  padding: 6px 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink);
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  min-height: 31px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cal-btn:hover, .ms-btn:hover {
-  border-color: var(--ink);
-}
-
-.filter-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin: 8px 2px 12px;
-}
-.filter-actions button {
-  font: inherit;
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-}
-#clearAllFiltersBtn {
-  background: none;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-}
-#clearAllFiltersBtn:hover { border-color: var(--ink); }
-#applyFiltersBtn {
-  background: var(--ink);
-  border: 1px solid var(--ink);
-  color: var(--bg);
-  position: relative;
-}
-#applyFiltersBtn.has-pending {
-  background: var(--accent-warm);
-  border-color: var(--accent-warm);
-}
-#applyFiltersBtn.has-pending::after {
-  content: "";
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 1.5px solid var(--bg);
-}
-
 /* Date Mode Segmented Control (Upcoming / Past / All) */
 /* Unified toolbar: [Upcoming | Past]  [search]  [List | Map | Gallery] */
 .controls-bar {
@@ -259,6 +174,17 @@ header h1 {
 }
 .controls-bar .date-mode-row { grid-area: mode; display: flex; }
 .controls-bar .search-wrap { grid-area: search; }
+.controls-gallery-label {
+  grid-area: search;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
 .controls-bar .view-toggle { grid-area: view; }
 @media (max-width: 640px) {
   .controls-bar {
@@ -897,11 +823,12 @@ body.view-gallery #mapPane,
 body.view-gallery .pager,
 body.view-gallery .count,
 body.view-gallery .preset-chips-scroll,
-body.view-gallery .filters,
+/* Gallery keeps the toolbar's layout so List/Map/Gallery never moves: the timeframe switch is
+   hidden in place and a title takes the search box's slot. */
 body.view-gallery .search-wrap,
-body.view-gallery .date-mode-row,
 body.view-gallery .subbar { display: none !important; }
-body.view-gallery .controls-bar { display: flex; justify-content: center; }
+body.view-gallery .date-mode-row { visibility: hidden; }
+body.view-gallery .controls-gallery-label { display: flex; }
 body.view-map .images-toggle,
 body.view-map #randomBtn,
 body.view-map .images-toggle + .subbar-sep,
@@ -983,85 +910,10 @@ body.view-gallery #galleryPane { display: block; }
 }
 #toast[hidden] { display: none; }
 
-/* Filters Collapsible Drawer (collapsed by default everywhere) */
-.filters:not(.is-open) {
-  display: none !important;
-}
-
-.filters.is-open {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 10px 0 8px;
-  padding: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  animation: filterDrawerSlide 0.2s ease-out;
-}
-
-@keyframes filterDrawerSlide {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.filters .filter-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: flex-end;
-  margin: 2px 0 0;
-  padding-top: 10px;
-  border-top: 1px dashed var(--line);
-}
-
-/* Chip More Filters Toggle */
-.chip-more-filters {
-  border-style: dashed;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--surface);
-}
-.chip-more-filters:hover {
-  border-style: solid;
-  border-color: var(--ink);
-  background: var(--surface-raised);
-}
-.chip-more-filters.is-open {
-  border-style: solid;
-  border-color: var(--accent);
-  background: var(--surface-raised);
-}
-.chip-more-filters.has-active {
-  border-color: var(--accent);
-  color: var(--accent);
-  border-style: solid;
-  background: var(--accent-subtle, rgba(230, 74, 25, 0.08));
-}
-.chip-more-filters.is-open .filters-arrow {
-  transform: rotate(180deg);
-}
-.filters-arrow {
-  display: inline-block;
-  font-size: 10px;
-  transition: transform 0.2s ease;
-  color: var(--ink-soft);
-}
-.filters-active-count {
-  background: var(--accent);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: var(--radius-pill);
-}
-
 /* Responsive / Mobile Bottom Sheet */
 @media (max-width: 640px) {
   .row-grid { grid-template-columns: 1fr; gap: 10px; }
   .col-left .thumb-wrap { max-height: 180px; }
-  .filters.is-open { grid-template-columns: 1fr; gap: 8px; }
 
   .cal-pop, .ms-pop {
     top: auto;
