@@ -23,6 +23,8 @@ A modern, fast NYC event directory for **Borough Hoppers**, completely recreated
   * **Google Calendar:** Direct 1-click add link.
   * **Apple / Outlook Calendar (.ics):** Generates and downloads standard RFC 5545 `.ics` calendar files on the fly, opening the native iOS/macOS event add sheet in 1 tap.
 
+* **💡 Ideas board (`cloudflare/ideas/`):** Members suggest hops and upvote the ones they'd come to; organizers approve suggestions and mark favorites as planned with a Meetup link. Runs on a Cloudflare Worker + D1. The Ideas tab stays hidden until the Worker URL is set in the `borohop-ideas-api` meta tag; see that folder's README to deploy.
+
 ### 3. Visual Polish & Status Badges
 * **Visual Status Badges on Cards:**
   * Urgency indicator: `⚠️ Only 3 spots left` (orange/red pill), `🚫 Full / Waitlist`, or `👥 18 going`.
