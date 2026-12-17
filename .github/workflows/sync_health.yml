@@ -1,0 +1,38 @@
+name: Sync Health Check
+
+# Catches the failure the sync job can't report itself: the schedule silently
+# stopping (as happened 28 Nov 2026). Fails, and so emails the repo owner, when
+# no sync run has succeeded within MAX_AGE_HOURS, or the latest one failed.
+on:
+  schedule:
+    - cron: '41 14 * * *'
+  workflow_dispatch:
+
+env:
+  MAX_AGE_HOURS: 48
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      - name: Check the Meetup sync ran successfully recently
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow sync_meetup.yml -L 20 --json conclusion,createdAt)
+          latest=$(echo "$runs" | jq -r '.[0].conclusion // "none"')
+          last_ok=$(echo "$runs" | jq -r '[.[] | select(.conclusion=="success")][0].createdAt // empty')
+          echo "Latest sync run: $latest; last success: ${last_ok:-never}"
+          if [ -z "$last_ok" ]; then
+            echo "::error::No successful Meetup sync in the last 20 runs."; exit 1
+          fi
+          age=$(( ($(date +%s) - $(date -d "$last_ok" +%s)) / 3600 ))
+          if [ "$age" -gt "$MAX_AGE_HOURS" ]; then
+            echo "::error::Meetup sync looks stalled: last successful run was ${age}h ago."; exit 1
+          fi
+          if [ "$latest" = "failure" ]; then
+            echo "::error::The latest Meetup sync run failed."; exit 1
+          fi

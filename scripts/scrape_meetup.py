@@ -26,14 +26,15 @@ CATEGORY_RULES = [
     ("Board Games", [r"board game", r"catan", r"scrabble", r"chess", r"trivia", r"🎲"]),
     ("Sports", [r"soccer", r"clasico", r"football", r"epl", r"baseball", r"tennis", r"marathon", r"volleyball", r"basketball", r"runners?", r"watch party", r"⚽", r"🏃"]),
     ("Concerts", [r"concert", r"juilliard", r"symphony", r"orchestra", r"jazz", r"live music", r"acoustic", r"choir", r"🎸", r"🎷", r"🥁", r"🎹"]),
-    ("Theatre", [r"rockettes", r"theatre", r"theater", r"broadway", r"musical", r"play\b", r"drama", r"comedy", r"standup", r"🎭"]),
+    ("Theatre", [r"rockettes", r"theatre", r"theater", r"broadway", r"musical", r"\ba play\b", r"comedy", r"standup", r"🎭"]),
     ("Dance", [r"salsa", r"bachata", r"tango", r"swing dance", r"dance class", r"ballet", r"💃"]),
-    ("EDM", [r"\bedm\b", r"techno", r"house music", r"rave", r"dj set", r"dance party", r"🎧"]),
-    ("Film", [r"movie", r"film", r"screening", r"cinema", r"documentary", r"🎬"]),
+    ("EDM", [r"\bedm\b", r"techno", r"house music", r"rave\b", r"dj set", r"dance party", r"club hopping", r"🎧"]),
+    ("Film", [r"movie", r"film", r"screening", r"cinema", r"documentary", r"q&a", r"amc\b", r"angelika", r"🎬", r"🎥", r"📽"]),
     ("Museums", [r"museum", r"gallery", r"exhibition", r"art show", r"moma", r"met museum", r"whitney", r"guggenheim", r"🏛️"]),
     ("Nature", [r"governors island", r"rockefeller", r"botanical", r"park\b", r"garden\b", r"hike", r"trail", r"foliage", r"beach", r"preserve", r"walk\b", r"⛴️", r"🥾", r"🍂", r"🌳"]),
-    ("Food", [r"tapas", r"feast", r"dinner", r"lunch", r"brunch", r"coffee", r"tea & sympathy", r"tea\b", r"food", r"bakery", r"restaurant", r"eat\b", r"burger", r"pizza", r"sushi", r"drinks", r"bar\b", r"tasting", r"brewery", r"nar", r"vatan", r"boqueria", r"dar lbahja", r"arabica", r"devoción", r"variety", r"🍔", r"☕", r"🫖", r"😋", r"🇪🇸", r"🇹🇷", r"🇮🇳", r"🇬🇧"]),
-    ("Culture", [r"diwali", r"halloween", r"parade", r"literature", r"festival", r"heritage", r"celebration", r"mixer", r"tour\b", r"craft", r"🎨", r"📚", r"🎃", r"🪔", r"🌸"]),
+    ("Food", [r"chocolate", r"bbq", r"hot pot", r"ramen", r"dumpling", r"crawl", r"tapas", r"feast", r"dinner", r"lunch", r"brunch", r"coffee", r"tea & sympathy", r"tea\b", r"food", r"bakery", r"restaurant", r"eat\b", r"burger", r"pizza", r"sushi", r"drinks", r"bar\b", r"tasting", r"brewery", r"nar", r"vatan", r"boqueria", r"dar lbahja", r"arabica", r"devoción", r"variety", r"🍔", r"☕", r"🫖", r"😋", r"🇪🇸", r"🇹🇷", r"🇮🇳", r"🇬🇧"]),
+    ("Field Trip", [r"trip to", r"weekend trip", r"getaway", r"✈️", r"🚌"]),
+    ("Culture", [r"diwali", r"holiday party", r"christmas", r"new year", r"halloween", r"parade", r"literature", r"festival", r"heritage", r"celebration", r"mixer", r"tour\b", r"craft", r"🎨", r"📚", r"🎃", r"🪔", r"🌸"]),
 ]
 
 BOROUGH_NAMES = {
@@ -73,6 +74,68 @@ def infer_categories(title: str, description: str) -> List[str]:
     if not matched:
         matched.append("Culture")
     # Return at most 2 primary categories
+    return matched[:2]
+
+
+def fetch_event_details(event_url: str) -> Dict[str, Any]:
+    """Fetch an event's own page for venue coordinates (not present on the list pages)."""
+    if not event_url:
+        return {}
+    try:
+        req = urllib.request.Request(event_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            html = resp.read().decode("utf-8")
+        match = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', html)
+        if not match:
+            return {}
+        cache = json.loads(match.group(1)).get("props", {}).get("pageProps", {}).get("__APOLLO_STATE__", {})
+        out: Dict[str, Any] = {}
+        for key, item in cache.items():
+            if key.startswith("Venue:") and item.get("lat") is not None:
+                out["venue"] = item
+            if key.startswith("Event:") and item.get("description"):
+                out["description"] = item["description"]
+        return out
+    except Exception as e:
+        print(f"Warning: Could not fetch details for {event_url}: {e}")
+        return {}
+
+
+DEFAULT_LAT, DEFAULT_LNG = 40.7580, -73.9855
+NYC_CITY_TO_BOROUGH = {
+    "new york": "Manhattan", "manhattan": "Manhattan", "brooklyn": "Brooklyn",
+    "bronx": "Bronx", "the bronx": "Bronx", "staten island": "Staten Island",
+    "queens": "Queens", "long island city": "Queens", "astoria": "Queens",
+    "flushing": "Queens", "jamaica": "Queens", "forest hills": "Queens",
+    "jackson heights": "Queens", "elmhurst": "Queens", "corona": "Queens",
+    "ridgewood": "Queens", "sunnyside": "Queens", "woodside": "Queens",
+    "rego park": "Queens", "far rockaway": "Queens", "bayside": "Queens",
+}
+
+
+def location_from_venue(venue: Dict[str, Any]) -> Dict[str, Any]:
+    """Derive region/borough/town and coordinates from a Meetup venue record."""
+    if not venue or venue.get("lat") is None:
+        return {}
+    lat, lng = float(venue["lat"]), float(venue.get("lon") or venue.get("lng"))
+    city = (venue.get("city") or "").strip()
+    state = (venue.get("state") or "").strip().upper()
+    country = (venue.get("country") or "us").strip().lower()
+    out: Dict[str, Any] = {"lat": round(lat, 5), "lng": round(lng, 5)}
+    borough = NYC_CITY_TO_BOROUGH.get(city.lower()) if state == "NY" else None
+    if borough:
+        out.update(region="nyc", borough=borough)
+    else:
+        # Within ~120 miles of Midtown counts as a nearby day trip; further is a trip.
+        dist = ((lat - DEFAULT_LAT) ** 2 + ((lng - DEFAULT_LNG) * 0.76) ** 2) ** 0.5 * 69
+        out["region"] = "nearby" if dist < 120 else "outside"
+        out["borough"] = None
+        place = city or venue.get("name", "")
+        suffix = state if country == "us" else (state or country.upper())
+        out["town"] = f"{place}, {suffix}" if suffix and place else place
+    return out
+
+
 def fetch_meetup_attendees(event_id: str) -> List[Dict[str, Any]]:
     if not event_id:
         return []
@@ -263,6 +326,16 @@ def fetch_meetup_events() -> List[Dict[str, Any]]:
                     borough = b_val
                     break
             neighborhood = borough
+            geo = location_from_venue(fetch_event_details(event_url).get("venue", {}))
+            if geo:
+                lat, lng = geo["lat"], geo["lng"]
+                region = geo["region"]
+                if geo.get("borough"):
+                    borough = neighborhood = geo["borough"]
+                else:
+                    borough = None
+                    town = geo.get("town")
+                    neighborhood = town or ""
 
         # Price heuristics from description
         price = 0
@@ -347,6 +420,36 @@ def fetch_meetup_events() -> List[Dict[str, Any]]:
 
     return parsed_events
 
+def is_placeholder_location(ev: Dict[str, Any]) -> bool:
+    return ev.get("region", "nyc") == "nyc" and ev.get("lat") == DEFAULT_LAT and ev.get("lng") == DEFAULT_LNG
+
+
+def repair_existing(events: List[Dict[str, Any]], max_fetches: int = 60) -> int:
+    """Backfill categories and real coordinates for events synced before those fixes."""
+    repaired, fetches = 0, 0
+    for ev in events:
+        changed = False
+        if not ev.get("types"):
+            ev["types"] = infer_categories(ev.get("name", ""), ev.get("thingsToKnow", ""))
+            changed = True
+        if is_placeholder_location(ev) and "meetup.com" in (ev.get("rsvpUrl") or "") and fetches < max_fetches:
+            fetches += 1
+            geo = location_from_venue(fetch_event_details(ev["rsvpUrl"]).get("venue", {}))
+            if geo:
+                ev["lat"], ev["lng"], ev["region"] = geo["lat"], geo["lng"], geo["region"]
+                if geo.get("borough"):
+                    ev["borough"] = geo["borough"]
+                    if ev.get("neighborhood") in (None, "", "NYC", "Manhattan"):
+                        ev["neighborhood"] = geo["borough"]
+                else:
+                    ev["borough"] = None
+                    ev["town"] = geo.get("town")
+                    ev["neighborhood"] = geo.get("town") or ""
+                changed = True
+        repaired += changed
+    return repaired
+
+
 def sync_events():
     try:
         with open(EVENTS_JSON_PATH, "r", encoding="utf-8") as f:
@@ -357,6 +460,10 @@ def sync_events():
 
     print(f"Existing events in database: {len(existing)}")
     meetup_events = fetch_meetup_events()
+    if not meetup_events:
+        # Fail loudly so a broken scrape shows up as a red run instead of a silent no-op.
+        print("Error: no events discovered on Meetup; the page format may have changed.")
+        sys.exit(1)
 
     # Index existing events by rsvpUrl
     existing_by_url = {ev.get("rsvpUrl"): ev for ev in existing if ev.get("rsvpUrl")}
@@ -379,12 +486,23 @@ def sync_events():
                 cur["customImage"] = m_ev.get("customImage")
             if m_ev.get("attendees"):
                 cur["attendees"] = m_ev["attendees"]
+            if not cur.get("types"):
+                cur["types"] = m_ev.get("types")
+            # Replace placeholder Midtown coordinates once real venue data is known
+            if is_placeholder_location(cur) and not is_placeholder_location(m_ev):
+                for k in ("lat", "lng", "region", "borough", "neighborhood", "town"):
+                    if k in m_ev:
+                        cur[k] = m_ev[k]
             updated_count += 1
         else:
             m_ev["id"] = len(existing)
             existing.append(m_ev)
             existing_by_url[url] = m_ev
             added_count += 1
+
+    repaired = repair_existing(existing)
+    if repaired:
+        print(f"Repaired {repaired} older events (missing categories or placeholder coordinates).")
 
     # Re-index all IDs sequentially
     for idx, ev in enumerate(existing):

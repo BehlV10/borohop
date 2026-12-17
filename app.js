@@ -502,6 +502,8 @@
     if (chipAll) chipAll.classList.toggle("active", !anyPresetActive);
   }
 
+  let hopToLocation = null; // set by initPresetChips; used by the hero subway stations
+
   function initPresetChips() {
     const chipAll = document.getElementById("chipAll");
     const chipSaved = document.getElementById("chipSaved");
@@ -545,6 +547,8 @@
       applyFilters();
       updateUrlState();
     }
+
+    hopToLocation = toggleLocation;
 
     if (chipAll) {
       chipAll.addEventListener("click", () => {
@@ -1097,6 +1101,7 @@
   }
 
   function applyFilters() {
+    syncHeroStations();
     const selDates = datesPicker.selected;
     const types = typeMulti.values;
     const prices = priceMulti.values;
@@ -1251,6 +1256,20 @@
     return badges.length ? `<div class="badges-row">${badges.join("")}</div>` : "";
   }
 
+  function locationLine(ev) {
+    let area;
+    if (ev.region === "nyc") {
+      const hood = ev.neighborhood && ev.neighborhood !== ev.borough && ev.neighborhood !== "NYC" ? ev.neighborhood : "";
+      area = [hood, ev.borough].filter(Boolean).join(", ");
+    } else {
+      area = ev.town || "Nearby";
+    }
+    const venue = ev.locationName || "";
+    if (!venue) return area;
+    if (area.toLowerCase().startsWith(venue.toLowerCase())) return area; // "Montreal — Montreal, QC"
+    return `${venue} — ${area}`;
+  }
+
   function buildRowHtml(ev) {
     const isPast = dateMode === "past";
     const starred = isSaved(ev);
@@ -1278,7 +1297,7 @@
     `;
 
     const where = `
-      <div class="l3">${escapeAttr(ev.locationName ? ev.locationName + ' — ' : '')}${escapeAttr(ev.region === "nyc" ? (ev.neighborhood ? ev.neighborhood + ', ' : '') + ev.borough : (ev.town || 'Nearby'))}</div>
+      <div class="l3">${escapeAttr(locationLine(ev))}</div>
       <div class="l4" style="color:var(--ink-soft);font-size:11.5px;">${escapeAttr(ev.address)}</div>
     `;
 
@@ -2137,23 +2156,140 @@
     const params = new URLSearchParams(window.location.search);
     const targetEventId = params.get("event");
     if (targetEventId !== null) {
-      const targetIdNum = Number(targetEventId);
-      const targetEv = ALL_EVENTS.find(e => e.id === targetIdNum);
-      if (targetEv) {
-        if (!isUpcoming(targetEv) && dateMode === "upcoming") {
+      focusEvent(Number(targetEventId), 400);
+    }
+    renderHero();
+  }
+
+  /* Scroll to one event's card, switching Upcoming/Past and clearing filters if it is hidden. */
+  function focusEvent(id, delay = 0) {
+    const ev = ALL_EVENTS.find(e => e.id === id);
+    if (!ev) return;
+    if (!document.body.classList.contains("view-list")) setViewMode("list", true);
+    const wantMode = isUpcoming(ev) ? "upcoming" : "past";
+    if (dateMode !== wantMode) {
+      dateMode = wantMode;
+      document.querySelectorAll(".dms-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === wantMode));
+      applyFilters();
+    }
+    if (!lastFiltered.includes(ev)) document.getElementById("chipAll")?.click();
+    setTimeout(() => {
+      const row = document.querySelector(`.row[data-id="${id}"]`);
+      if (!row) return;
+      document.querySelectorAll(".row.highlighted").forEach(r => r.classList.remove("highlighted"));
+      row.classList.add("highlighted");
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`📍 ${ev.name}`);
+    }, delay);
+  }
+
+  /* ============ Hero: group stats, next hop, photo collage, borough line ============ */
+  const HERO_STATIONS = [
+    { loc: "Manhattan", label: "Manhattan", bullet: "M", color: "#0039A6" },
+    { loc: "Brooklyn", label: "Brooklyn", bullet: "B", color: "#FF6319" },
+    { loc: "Queens", label: "Queens", bullet: "Q", color: "#B933AD" },
+    { loc: "Bronx", label: "Bronx", bullet: "X", color: "#00933C" },
+    { loc: "Staten Island", label: "Staten Is.", bullet: "S", color: "#808183" },
+    { loc: "Outside NYC", label: "Day trips", bullet: "✈", color: "#FCCC0A", dark: true },
+  ];
+
+  function stripEmoji(str) {
+    return (str || "").replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu, "").replace(/\s+/g, " ").replace(/[\s!]+$/, "").trim();
+  }
+
+  // Meetup serves smaller renditions at the same path: highres_123.jpeg -> 600_123.webp
+  function thumbUrl(url) {
+    return /meetupstatic\.com\/photos\/.+\/highres_\d+\.jpe?g$/.test(url || "")
+      ? url.replace(/highres_(\d+)\.jpe?g$/, "600_$1.webp") : url;
+  }
+
+  function relativeDay(iso) {
+    const days = Math.round((new Date(iso + "T00:00:00") - new Date(todayISO + "T00:00:00")) / 86400000);
+    if (days <= 0) return "today";
+    if (days === 1) return "tomorrow";
+    if (days < 7) return `in ${days} days`;
+    return "on " + new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  }
+
+  function stationCount(st) {
+    return ALL_EVENTS.filter(ev => st.loc === "Outside NYC"
+      ? (ev.region === "outside" || ev.region === "nearby")
+      : (ev.region === "nyc" && ev.borough === st.loc)).length;
+  }
+
+  function syncHeroStations() {
+    document.querySelectorAll(".hero-station").forEach(btn => {
+      const on = locMulti.values.size === 1 && locMulti.values.has(btn.dataset.loc);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderHero() {
+    if (!ALL_EVENTS.length) return;
+    const byTime = (a, b) => ((a.start || "") + (a.startTime || "")).localeCompare((b.start || "") + (b.startTime || ""));
+    const past = ALL_EVENTS.filter(ev => !isUpcoming(ev));
+    const upcoming = ALL_EVENTS.filter(isUpcoming).sort(byTime);
+    const rsvps = ALL_EVENTS.reduce((n, ev) => n + (ev.rsvpCount || 0), 0);
+    const boroughs = new Set(ALL_EVENTS.filter(ev => ev.region === "nyc" && ev.borough).map(ev => ev.borough)).size;
+    const trips = ALL_EVENTS.filter(ev => ev.region !== "nyc").length;
+
+    const stats = document.getElementById("heroStats");
+    if (stats) {
+      stats.innerHTML = [
+        [past.length, "hops so far"],
+        [rsvps.toLocaleString(), "RSVPs"],
+        [boroughs, boroughs === 1 ? "borough" : "boroughs"],
+        [trips, "trips out of town"],
+      ].map(([n, l]) => `<div><dt>${escapeAttr(String(n))}</dt><dd>${l}</dd></div>`).join("");
+    }
+
+    const nextBtn = document.getElementById("heroNextBtn");
+    const next = upcoming[0];
+    if (nextBtn && next) {
+      nextBtn.hidden = false;
+      nextBtn.innerHTML = `<span class="hero-next-label">Next hop ${escapeAttr(relativeDay(next.start))}</span><span class="hero-next-name">${escapeAttr(stripEmoji(next.name))} →</span>`;
+      nextBtn.onclick = () => focusEvent(next.id);
+    }
+
+    const collage = document.getElementById("heroCollage");
+    if (collage) {
+      const seen = new Set();
+      const picks = [...upcoming.slice(0, 2), ...past.sort(byTime).reverse()]
+        .filter(ev => ev.customImage && !seen.has(ev.customImage) && seen.add(ev.customImage))
+        .slice(0, 5);
+      collage.innerHTML = picks.map((ev, i) => `
+        <button type="button" class="polaroid p${i}" data-id="${ev.id}" title="${escapeAttr(ev.name)}">
+          <img src="${escapeAttr(thumbUrl(ev.customImage))}" alt="" referrerpolicy="no-referrer">
+          <span>${escapeAttr(stripEmoji(ev.name))}</span>
+        </button>`).join("");
+      collage.querySelectorAll(".polaroid").forEach(b => b.addEventListener("click", () => focusEvent(Number(b.dataset.id))));
+      collage.querySelectorAll("img").forEach(img => img.addEventListener("error", () => img.closest(".polaroid")?.remove()));
+    }
+
+    const stations = document.getElementById("heroStations");
+    if (stations) {
+      stations.innerHTML = HERO_STATIONS.map(st => {
+        const n = stationCount(st);
+        return `<button type="button" class="hero-station" data-loc="${escapeAttr(st.loc)}" aria-pressed="false" title="Show ${escapeAttr(st.loc)} events">
+          <span class="hero-station-bullet" style="--line:${st.color};${st.dark ? "color:#1A1A1A;" : ""}">${st.bullet}</span>
+          <span class="hero-station-name">${escapeAttr(st.label)}</span>
+          <span class="hero-station-count">${n} ${n === 1 ? "hop" : "hops"}</span>
+        </button>`;
+      }).join("");
+      stations.querySelectorAll(".hero-station").forEach(btn => btn.addEventListener("click", () => {
+        if (hopToLocation) hopToLocation(btn.dataset.loc);
+        if (locMulti.values.size && !lastFiltered.length && dateMode === "upcoming") {
           dateMode = "past";
           document.querySelectorAll(".dms-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === "past"));
           applyFilters();
+          updateUrlState();
+          showToast(`No upcoming hops in ${btn.dataset.loc} yet — showing past ones`);
         }
-        setTimeout(() => {
-          const row = document.querySelector(`.row[data-id="${targetIdNum}"]`);
-          if (row) {
-            row.classList.add("highlighted");
-            row.scrollIntoView({ behavior: "smooth", block: "center" });
-            showToast(`📍 Found: ${targetEv.name}`);
-          }
-        }, 400);
-      }
+        syncHeroStations();
+        document.getElementById("countLine")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+      syncHeroStations();
     }
   }
 

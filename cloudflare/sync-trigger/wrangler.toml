@@ -1,0 +1,15 @@
+name = "borohop-sync-trigger"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Backup scheduler: GitHub's own cron silently stopped on 28 Nov 2026.
+# Triggers the sync twice daily and the health check once daily, independent of GitHub's scheduler.
+[triggers]
+crons = ["7 7,19 * * *", "50 15 * * *"]
+
+[vars]
+GITHUB_REPO = "BehlV10/borohop"
+GITHUB_REF = "main"
+
+# Secret (not committed):  npx wrangler secret put GITHUB_TOKEN
+# Fine-grained token, this repository only, permission "Actions: Read and write".

@@ -8065,7 +8065,9 @@
   },
   {
     "name": "Let\u2019s play board games!! \ud83e\udd81 Hakuna matata edition! \ud83d\udc17",
-    "types": null,
+    "types": [
+      "Board Games"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Midtown East",
@@ -8229,7 +8231,9 @@
   },
   {
     "name": "Friendsgiving potluck! \ud83c\udf72\ud83d\ude0b",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Midtown East",
@@ -8280,7 +8284,9 @@
   },
   {
     "name": "Let\u2019s play board games!! \ud83e\udd73 Friendsgiving edition! \ud83d\ude43",
-    "types": null,
+    "types": [
+      "Board Games"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Midtown East",
@@ -8331,7 +8337,9 @@
   },
   {
     "name": "Possible Love \u2764\ufe0f",
-    "types": null,
+    "types": [
+      "Film"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8343,8 +8351,8 @@
     "endTime": "22:30",
     "price": 21,
     "address": "144 W 65th St, New York, NY 10023, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.77338,
+    "lng": -73.9836,
     "locationName": "Elinor Bunin Munroe Film Center",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317170563/",
     "rsvpCount": 3,
@@ -8385,7 +8393,9 @@
   },
   {
     "name": "Volunteer to unload, sort, & pack produce in a Produce Party! \ud83e\udd55\ud83e\udd6c",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Bronx",
     "neighborhood": "Bronx",
@@ -8397,8 +8407,8 @@
     "endTime": "11:30",
     "price": 0,
     "address": "1750 E Gun Hill Rd, Bronx, NY 10469, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.86319,
+    "lng": -73.83446,
     "locationName": "1750 East Gun Hill Road",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317207178/",
     "rsvpCount": 1,
@@ -8420,7 +8430,9 @@
   },
   {
     "name": "Watch City of God with Q&A",
-    "types": null,
+    "types": [
+      "Film"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -8432,8 +8444,8 @@
     "endTime": "16:30",
     "price": 32,
     "address": "30 Lafayette Ave, Brooklyn, NY 11217, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.68653,
+    "lng": -73.97768,
     "locationName": "BAM Rose Cinemas",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317207429/",
     "rsvpCount": 2,
@@ -8467,7 +8479,10 @@
   },
   {
     "name": "55th Annual Garth Fagan Dance at Joyce Theater \ud83d\udc83\ud83e\ude70",
-    "types": null,
+    "types": [
+      "Theatre",
+      "Dance"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8479,8 +8494,8 @@
     "endTime": "21:15",
     "price": 57,
     "address": "175 8th Ave, New York, NY 10011, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.74275,
+    "lng": -74.00073,
     "locationName": "The Joyce Theater",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317207830/",
     "rsvpCount": 3,
@@ -8521,10 +8536,12 @@
   },
   {
     "name": "Hike Mount Tammany and view the Delaware Water Gap!  \ud83d\uddfb\ud83c\udfde\ufe0f",
-    "types": null,
-    "region": "nyc",
-    "borough": "Manhattan",
-    "neighborhood": "Manhattan",
+    "types": [
+      "Nature"
+    ],
+    "region": "nearby",
+    "borough": null,
+    "neighborhood": "Newark, NJ",
     "transitLines": [],
     "transitStation": null,
     "start": "2026-11-08",
@@ -8533,8 +8550,8 @@
     "endTime": "15:00",
     "price": 40,
     "address": "265 N Broad St",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.73347,
+    "lng": -74.16349,
     "locationName": "Meet outside Kanela's Lounge in Elizabeth, NJ",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317210942/",
     "rsvpCount": 5,
@@ -8587,11 +8604,14 @@
     "priceDetail": [
       "$40"
     ],
-    "id": 181
+    "id": 181,
+    "town": "Newark, NJ"
   },
   {
     "name": "Before New York talk \ud83c\udfde\ufe0f\ud83c\udf06",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8603,8 +8623,8 @@
     "endTime": "19:00",
     "price": 0,
     "address": "476 5th Ave, New York, NY 10018, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75318,
+    "lng": -73.98225,
     "locationName": "New York Public Library - Stephen A. Schwarzman Building",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317208198/",
     "rsvpCount": 9,
@@ -8682,7 +8702,9 @@
   },
   {
     "name": "Indigenous art, history, and language talk \ud83e\uddfa\ud83d\udc22",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8694,8 +8716,8 @@
     "endTime": "18:30",
     "price": 0,
     "address": "476 5th Ave, New York, NY 10018, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75318,
+    "lng": -73.98225,
     "locationName": "New York Public Library - Stephen A. Schwarzman Building",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317208416/",
     "rsvpCount": 5,
@@ -8750,10 +8772,12 @@
   },
   {
     "name": "Plant native species with NYC Parks at Forest Park \ud83e\udeb4\ud83e\ude8f",
-    "types": null,
+    "types": [
+      "Nature"
+    ],
     "region": "nyc",
-    "borough": "Manhattan",
-    "neighborhood": "Manhattan",
+    "borough": "Queens",
+    "neighborhood": "Queens",
     "transitLines": [],
     "transitStation": null,
     "start": "2026-11-14",
@@ -8762,8 +8786,8 @@
     "endTime": "13:00",
     "price": 0,
     "address": "Park Ln S, Richmond Hill, NY 11418, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.70133,
+    "lng": -73.84157,
     "locationName": "My Buddy Statue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317208857/",
     "rsvpCount": 4,
@@ -8809,7 +8833,9 @@
   },
   {
     "name": "Syrian-German artist discusses their art, inspiration \ud83c\uddf8\ud83c\uddfe \ud83c\udde9\ud83c\uddea \ud83d\uddbc\ufe0f",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8821,8 +8847,8 @@
     "endTime": "20:30",
     "price": 0,
     "address": "30 Irving Pl, New York, NY 10003, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.73496,
+    "lng": -73.98773,
     "locationName": "Goethe-Institut New York",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317208492/",
     "rsvpCount": 4,
@@ -8868,7 +8894,10 @@
   },
   {
     "name": "Trip to Princeton! \ud83d\ude84\ud83c\udfa8\u2615\ud83c\udfbb",
-    "types": null,
+    "types": [
+      "Food",
+      "Field Trip"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8880,8 +8909,8 @@
     "endTime": "23:32",
     "price": 21,
     "address": "New York, NY 10119, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75057,
+    "lng": -73.99352,
     "locationName": "Penn Station",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317213220/",
     "rsvpCount": 9,
@@ -8918,7 +8947,9 @@
   },
   {
     "name": "Laut (Malaysian Restaurant) \ud83c\uddf2\ud83c\uddfe\ud83e\udd58",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8930,8 +8961,8 @@
     "endTime": "20:30",
     "price": 20,
     "address": "15 E 17th St, New York, NY 10003, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.73758,
+    "lng": -73.9911,
     "locationName": "Laut",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317288708/",
     "rsvpCount": 4,
@@ -8982,7 +9013,10 @@
   },
   {
     "name": "JAGUARMAN book discussion (with Author Q&A) \ud83c\uddf8\ud83c\uddf7\ud83d\udc06\ud83d\udcda",
-    "types": null,
+    "types": [
+      "Film",
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -8994,8 +9028,8 @@
     "endTime": "20:30",
     "price": 25,
     "address": "180 Maiden Ln, New York, NY 10038, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.70557,
+    "lng": -74.00548,
     "locationName": "180 Maiden Lane",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317286910/",
     "rsvpCount": 2,
@@ -9020,7 +9054,9 @@
   },
   {
     "name": "Fall stroll through Central Park \ud83c\udf33\ud83c\udf42",
-    "types": null,
+    "types": [
+      "Nature"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9032,8 +9068,8 @@
     "endTime": "16:30",
     "price": 0,
     "address": "907 5th Ave, New York, NY 10021, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.77227,
+    "lng": -73.96699,
     "locationName": "907 5th Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317303516/",
     "rsvpCount": 34,
@@ -9315,7 +9351,9 @@
   },
   {
     "name": "The Met! Highlights tour + Self Explore \ud83c\udfa8\ud83d\uddbc\ufe0f",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9327,8 +9365,8 @@
     "endTime": "19:30",
     "price": 30,
     "address": "991 5th Ave, New York, NY 10028, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.77771,
+    "lng": -73.9628,
     "locationName": "991 5th Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317304244/",
     "rsvpCount": 19,
@@ -9503,7 +9541,9 @@
   },
   {
     "name": "Walking Down Manhattan! \ud83d\udc5f \ud83c\udfd9\ufe0f",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9515,8 +9555,8 @@
     "endTime": "18:00",
     "price": 0,
     "address": "4961 Broadway, New York, NY 10034, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.86816,
+    "lng": -73.92053,
     "locationName": "Buunni Coffee - Inwood",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317305238/",
     "rsvpCount": 18,
@@ -9666,7 +9706,9 @@
   },
   {
     "name": "Grand Theft Auto",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Midtown East",
@@ -9717,7 +9759,9 @@
   },
   {
     "name": "Ice Skating in Central Park\u2019s Wollman Rink! \u26f8\ufe0f",
-    "types": null,
+    "types": [
+      "Nature"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9729,8 +9773,8 @@
     "endTime": "15:30",
     "price": 28,
     "address": "Q29G+46, 830 5th Ave, New York, NY 10065, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.76778,
+    "lng": -73.97447,
     "locationName": "Wollman Rink",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317312964/",
     "rsvpCount": 6,
@@ -9797,7 +9841,10 @@
   },
   {
     "name": "Bryant Park Winter Village! \ud83c\udf85\ud83c\udffb\ud83c\udf84",
-    "types": null,
+    "types": [
+      "Nature",
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9809,8 +9856,8 @@
     "endTime": "20:00",
     "price": 0,
     "address": "Seven Bryant Park Building, 1045 6th Ave, New York, NY 10018, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75357,
+    "lng": -73.98551,
     "locationName": "La Colombe Coffee Workshop",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317316074/",
     "rsvpCount": 13,
@@ -9908,7 +9955,9 @@
   },
   {
     "name": "Sing your favorite songs! \ud83c\udfa4 \ud83c\udfb6\ud83d\udc69\u200d\ud83c\udfa4",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9920,8 +9969,8 @@
     "endTime": "20:30",
     "price": 10,
     "address": "34 W 32nd St Fl 11, New York, NY 10001, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.74948,
+    "lng": -73.98458,
     "locationName": "Space Karaoke Bar & Lounge | Koreatown NYC",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317318282/",
     "rsvpCount": 7,
@@ -9958,7 +10007,9 @@
   },
   {
     "name": "Saks 5th Avenue Light Show! \ud83c\udf86",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -9970,8 +10021,8 @@
     "endTime": "17:30",
     "price": 0,
     "address": "620 5th Ave, New York, NY 10020, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75846,
+    "lng": -73.97763,
     "locationName": "Teuscher Fifth Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317316652/",
     "rsvpCount": 22,
@@ -10005,7 +10056,9 @@
   },
   {
     "name": "230 Fifth Ave Rooftop! \ud83c\udf06\ud83c\udf54\ud83c\udf79",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10017,8 +10070,8 @@
     "endTime": "20:00",
     "price": 0,
     "address": "1150 Broadway, New York, NY 10001, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.74411,
+    "lng": -73.98882,
     "locationName": "230 Fifth Rooftop Bar",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317362975/",
     "rsvpCount": 19,
@@ -10167,7 +10220,9 @@
   },
   {
     "name": "Powerpoint Party! \ud83e\uddd1\u200d\ud83c\udfeb\ud83d\udcad\ud83d\ude38\ud83d\ude80",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -10179,12 +10234,12 @@
     "endTime": "15:30",
     "price": 0,
     "address": "Williamsburg, Brooklyn, NY, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.70812,
+    "lng": -73.95707,
     "locationName": "Williamsburg",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317362608/",
-    "rsvpCount": 8,
-    "spotsLeft": 52,
+    "rsvpCount": 4,
+    "spotsLeft": 56,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/2/2/1/8/highres_537068728.jpeg",
     "thingsToKnow": "The not so fun rule on RSVPs",
@@ -10194,27 +10249,25 @@
         "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
       },
       {
-        "name": "Alan",
-        "photo": "https://secure.meetupstatic.com/photos/member/9/1/b/d/highres_316057309.jpeg"
-      },
-      {
-        "name": "Rhiannon",
-        "photo": "https://secure.meetupstatic.com/photos/member/8/3/f/f/highres_326733791.jpeg"
-      },
-      {
         "name": "Jenna",
         "photo": "https://secure.meetupstatic.com/photos/member/f/6/0/highres_313683936.jpeg"
       },
       {
-        "name": "SAM",
-        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg"
+        "name": "Christine Trott",
+        "photo": "https://secure.meetupstatic.com/photos/member/e/3/0/0/highres_319558112.jpeg"
+      },
+      {
+        "name": "Akshatha Hegde",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/0/c/highres_325143340.jpeg"
       }
     ],
     "id": 198
   },
   {
     "name": "Autumn Sonata \ud83d\ude41\ud83c\udf9e\ufe0f",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10226,8 +10279,8 @@
     "endTime": "17:00",
     "price": 18,
     "address": "7 Ludlow St, New York, NY 10002, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.71514,
+    "lng": -73.99115,
     "locationName": "Metrograph",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317363816/",
     "rsvpCount": 1,
@@ -10252,7 +10305,9 @@
   },
   {
     "name": "The Only Living Pickpocket in New York  \ud83d\ude0f\ud83e\udec6\ud83d\udd75\ufe0f",
-    "types": null,
+    "types": [
+      "Film"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10264,8 +10319,8 @@
     "endTime": "22:15",
     "price": 21,
     "address": "18 W Houston St, New York, NY 10012, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.72591,
+    "lng": -73.99717,
     "locationName": "Angelika Film Center & Cafe - New York",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317363554/",
     "rsvpCount": 2,
@@ -10298,7 +10353,9 @@
   },
   {
     "name": "Godzilla Minus Zero! \ud83e\udd96\ud83c\udf03\ud83d\udd25",
-    "types": null,
+    "types": [
+      "Film"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10310,8 +10367,8 @@
     "endTime": "23:00",
     "price": 26,
     "address": "234 W 42nd St, New York, NY 10036, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75674,
+    "lng": -73.989,
     "locationName": "AMC Empire 25",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317390960/",
     "rsvpCount": 4,
@@ -10360,7 +10417,9 @@
   },
   {
     "name": "Raise the Red Lantern! \ud83c\udfee",
-    "types": null,
+    "types": [
+      "Film"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10372,8 +10431,8 @@
     "endTime": "22:30",
     "price": 19,
     "address": "209 W Houston St, New York, NY 10014, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.72841,
+    "lng": -74.00433,
     "locationName": "Film Forum",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317400741/",
     "rsvpCount": 2,
@@ -10398,7 +10457,9 @@
   },
   {
     "name": "Broadway Under the Stars! \ud83c\udfa4\ud83e\uddd1\u200d\ud83e\ude70\u2b50",
-    "types": null,
+    "types": [
+      "Theatre"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10410,8 +10471,8 @@
     "endTime": "18:00",
     "price": 0,
     "address": "10 Columbus Cir, New York, NY 10019, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.76858,
+    "lng": -73.98318,
     "locationName": "The Shops at Columbus Circle",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317469486/",
     "rsvpCount": 12,
@@ -10445,7 +10506,9 @@
   },
   {
     "name": "Julemarked aka Norwegian Christmas Fair! \ud83c\uddf3\ud83c\uddf4\ud83c\udf84",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10457,8 +10520,8 @@
     "endTime": "18:00",
     "price": 0,
     "address": "317 E 52nd St, New York, NY 10022, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75591,
+    "lng": -73.9666,
     "locationName": "The Norwegian Seamen's Church in New York",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317470150/",
     "rsvpCount": 21,
@@ -10492,7 +10555,9 @@
   },
   {
     "name": "Make a short film together! \ud83c\udfa5\ud83d\udd8a\ufe0f\ud83c\udfb6",
-    "types": null,
+    "types": [
+      "Film"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10504,8 +10569,8 @@
     "endTime": "16:30",
     "price": 0,
     "address": "180 Maiden Ln, New York, NY 10038, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.70557,
+    "lng": -74.00548,
     "locationName": "180 Maiden Lane",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317484470/",
     "rsvpCount": 19,
@@ -10539,7 +10604,10 @@
   },
   {
     "name": "EPL Watch Party (Manchester City vs Arsenal) ft. Haaland, Odegaard \u26bd\ufe0f \ud83c\uddec\ud83c\udde7 \ud83c\uddf3\ud83c\uddf4",
-    "types": null,
+    "types": [
+      "Sports",
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Midtown",
@@ -10579,7 +10647,9 @@
   },
   {
     "name": "Dining at Danubius! (Romanian Restaurant) \ud83c\uddf7\ud83c\uddf4",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Queens",
     "neighborhood": "Queens",
@@ -10591,8 +10661,8 @@
     "endTime": "20:30",
     "price": 0,
     "address": "47-57 41st St, Sunnyside, NY 11104, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.74036,
+    "lng": -73.92384,
     "locationName": "Danubius Traditional Romanian Restaurant",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516063/",
     "rsvpCount": 28,
@@ -10626,7 +10696,9 @@
   },
   {
     "name": "Dyker Heights Holiday Lights! \ud83c\udfe1\ud83e\udd36",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -10638,8 +10710,8 @@
     "endTime": "20:00",
     "price": 0,
     "address": "Dyker Heights, Brooklyn, NY, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.61677,
+    "lng": -74.0183,
     "locationName": "Dyker Heights",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317516008/",
     "rsvpCount": 35,
@@ -10673,7 +10745,9 @@
   },
   {
     "name": "Holiday Nostalgia Train Rides! \ud83d\ude83",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10685,8 +10759,8 @@
     "endTime": "17:00",
     "price": 3,
     "address": "135 East Houston Street",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.72317,
+    "lng": -73.99039,
     "locationName": "Gatsby Hotel",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515462/",
     "rsvpCount": 55,
@@ -10723,7 +10797,9 @@
   },
   {
     "name": "Lightscape display at Brooklyn Botanic Garden! \ud83c\udf32\ud83d\udd06",
-    "types": null,
+    "types": [
+      "Nature"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -10735,11 +10811,11 @@
     "endTime": "20:15",
     "price": 29,
     "address": "990 Washington Ave, Brooklyn, NY 11238, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.66951,
+    "lng": -73.96238,
     "locationName": "990 Washington Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515943/",
-    "rsvpCount": 5,
+    "rsvpCount": 9,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/2/4/highres_537221508.jpeg",
@@ -10773,7 +10849,9 @@
   },
   {
     "name": "Bay Ridge Bonanza! \ud83c\udf85\ud83e\udd36\ud83e\udd58\ud83c\udf7b",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -10785,8 +10863,8 @@
     "endTime": "22:15",
     "price": 0,
     "address": "7601 4th Ave, Brooklyn, NY 11209, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.62982,
+    "lng": -74.02509,
     "locationName": "Optum Radiology - Bay Ridge",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317585014/",
     "rsvpCount": 7,
@@ -10820,7 +10898,9 @@
   },
   {
     "name": "Go Skiing & Snowboarding! \u26f7\ufe0f\ud83c\udfc2",
-    "types": null,
+    "types": [
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -10832,11 +10912,11 @@
     "endTime": "12:30",
     "price": 5,
     "address": "625 8th Ave, New York, NY 10109, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.75676,
+    "lng": -73.99044,
     "locationName": "Port Authority Bus Terminal",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317583743/",
-    "rsvpCount": 6,
+    "rsvpCount": 16,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/b/e/e/highres_537303054.jpeg",
@@ -10870,7 +10950,9 @@
   },
   {
     "name": "Walk dogs with Sean Casey Animal Rescue! \ud83d\udc15",
-    "types": null,
+    "types": [
+      "Nature"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -10882,8 +10964,8 @@
     "endTime": "12:00",
     "price": 0,
     "address": "153 E 3rd St, Brooklyn, NY 11218, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.64824,
+    "lng": -73.97818,
     "locationName": "Sean Casey Animal Rescue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317585327/",
     "rsvpCount": 15,
@@ -10917,7 +10999,9 @@
   },
   {
     "name": "Lunch at Hamilton\u2019s! \ud83d\ude0b",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -10929,8 +11013,8 @@
     "endTime": "13:30",
     "price": 0,
     "address": "2826 Fort Hamilton Pkwy, Brooklyn, NY 11218, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.64871,
+    "lng": -73.97732,
     "locationName": "Hamilton's",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317588599/",
     "rsvpCount": 15,
@@ -10964,7 +11048,9 @@
   },
   {
     "name": "Let\u2019s play board games!! \ud83c\udf81 Snack City edition! \ud83c\udf6a",
-    "types": null,
+    "types": [
+      "Board Games"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Midtown East",
@@ -10984,7 +11070,7 @@
     "lng": -73.9712,
     "locationName": "The Hugh",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317597947/",
-    "rsvpCount": 4,
+    "rsvpCount": 27,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/3/5/e/e/highres_537313806.jpeg",
@@ -10995,23 +11081,29 @@
         "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
       },
       {
-        "name": "Niket",
-        "photo": "https://secure.meetupstatic.com/photos/member/d/a/0/f/highres_266275823.jpeg"
-      },
-      {
-        "name": "Amir",
-        "photo": "https://secure.meetupstatic.com/photos/member/9/2/8/c/highres_256237516.jpeg"
-      },
-      {
         "name": "shraddha ",
         "photo": "https://secure.meetupstatic.com/photos/member/f/4/2/highres_326463906.jpeg"
+      },
+      {
+        "name": "Jenna",
+        "photo": "https://secure.meetupstatic.com/photos/member/f/6/0/highres_313683936.jpeg"
+      },
+      {
+        "name": "Kevin_Sanichara",
+        "photo": "https://secure.meetupstatic.com/photos/member/b/5/1/highres_322442897.jpeg"
+      },
+      {
+        "name": "ajiatu0524",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/1/6/c/highres_273204940.jpeg"
       }
     ],
     "id": 215
   },
   {
     "name": "Have hot pot at LaoJie! \ud83c\udf72\ud83d\ude0b",
-    "types": null,
+    "types": [
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Brooklyn",
     "neighborhood": "Brooklyn",
@@ -11023,8 +11115,8 @@
     "endTime": "22:30",
     "price": 35,
     "address": "811 53rd St, Brooklyn, NY 11220, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.63938,
+    "lng": -74.00489,
     "locationName": "LaoJie",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317610615/",
     "rsvpCount": 6,
@@ -11061,7 +11153,10 @@
   },
   {
     "name": "Borough Hoppers Holiday Party at Kaia! \ud83e\udd73\ud83c\udf89",
-    "types": null,
+    "types": [
+      "Food",
+      "Culture"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -11073,12 +11168,12 @@
     "endTime": "19:45",
     "price": 10,
     "address": "1446 1st Ave, New York, NY 10021, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.76983,
+    "lng": -73.95423,
     "locationName": "Kaia South African Restaurant and Wine Bar",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317610961/",
-    "rsvpCount": 7,
-    "spotsLeft": 23,
+    "rsvpCount": 21,
+    "spotsLeft": 9,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/6/1/d/a/highres_537325050.jpeg",
     "thingsToKnow": "https://eastsidefeed.com/food-and-drink/kaia-wine-bar-is-closing-less-than-a-year-after-its-big-move/",
@@ -11096,12 +11191,12 @@
         "photo": "https://secure.meetupstatic.com/photos/member/8/6/3/1/highres_316594353.jpeg"
       },
       {
-        "name": "Alan",
-        "photo": "https://secure.meetupstatic.com/photos/member/9/1/b/d/highres_316057309.jpeg"
-      },
-      {
         "name": "Van Hoang",
         "photo": "https://secure.meetupstatic.com/photos/member/7/8/3/6/highres_326670774.jpeg"
+      },
+      {
+        "name": "Tricia Gu",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/1/6/7/highres_322040839.jpeg"
       }
     ],
     "priceDetail": [
@@ -11111,7 +11206,10 @@
   },
   {
     "name": "Holiday Afterparty at The Raven Pub & Melody\u2019s Piano Pub! \ud83d\udc26\u200d\u2b1b\ud83c\udf7b\ud83c\udfb9\ud83c\udfb7",
-    "types": null,
+    "types": [
+      "Concerts",
+      "Food"
+    ],
     "region": "nyc",
     "borough": "Manhattan",
     "neighborhood": "Manhattan",
@@ -11123,12 +11221,12 @@
     "endTime": "22:00",
     "price": 10,
     "address": "1471 1st Ave, New York, NY 10075, USA",
-    "lat": 40.758,
-    "lng": -73.9855,
+    "lat": 40.77092,
+    "lng": -73.9541,
     "locationName": "The Raven Pub NYC",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317611012/",
-    "rsvpCount": 9,
-    "spotsLeft": 21,
+    "rsvpCount": 13,
+    "spotsLeft": 17,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/6/2/4/6/highres_537325158.jpeg",
     "thingsToKnow": "Melody\u2019s Piano Bar: Has a $10 cover after 7pm",
@@ -11158,5 +11256,404 @@
       "$10"
     ],
     "id": 218
+  },
+  {
+    "name": "Club hopping on the Lower East Side! \ud83e\udea9\ud83d\udd7a\ud83c\udffb\ud83d\udc83\ud83c\udffb",
+    "types": [
+      "Dance",
+      "EDM"
+    ],
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "startTime": "20:45",
+    "endTime": "00:00",
+    "price": 17,
+    "address": "168 Delancey St, New York, NY 10002, USA",
+    "lat": 40.71797,
+    "lng": -73.98529,
+    "locationName": "The Delancey Rooftop",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317630957/",
+    "rsvpCount": 15,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/c/d/6/e/highres_537352590.jpeg",
+    "thingsToKnow": "Pianos is another nearby club with a $17 to $20 cover for band Synth Goth Serenade w/ Ghostbells",
+    "attendees": [
+      {
+        "name": "Aniket Pratap Singh",
+        "photo": "https://secure.meetupstatic.com/photos/member/3/c/7/6/highres_326535478.jpeg"
+      },
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "ajiatu0524",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/1/6/c/highres_273204940.jpeg"
+      },
+      {
+        "name": "Jessica",
+        "photo": "https://secure.meetupstatic.com/photos/member/1/3/4/6/highres_326344934.jpeg"
+      },
+      {
+        "name": "Shannon",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/f/a/d/highres_324552205.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$17 to $20"
+    ],
+    "id": 219
+  },
+  {
+    "name": "All you can eat Korean BBQ at Let\u2019s Meat! \ud83c\uddf0\ud83c\uddf7\ud83e\udd69\ud83c\udf56",
+    "types": [
+      "Food"
+    ],
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-12",
+    "end": null,
+    "startTime": "17:45",
+    "endTime": "20:05",
+    "price": 53,
+    "address": "307 5th Ave, New York, NY 10016, USA",
+    "lat": 40.74669,
+    "lng": -73.98555,
+    "locationName": "Let's Meat BBQ",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317630486/",
+    "rsvpCount": 9,
+    "spotsLeft": 7,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/c/e/9/4/highres_537472884.jpeg",
+    "thingsToKnow": "Signature menu is $53 per person, Classic $47 per person",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Alan",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/1/b/d/highres_316057309.jpeg"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg"
+      },
+      {
+        "name": "Jianyu Chen",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/6/3/6/highres_313526166.jpeg"
+      },
+      {
+        "name": "pratik yagnik",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/e/7/7/highres_307244663.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$53"
+    ],
+    "id": 220
+  },
+  {
+    "name": "NYC\u2019s most delicious Hot Chocolate Crawl! \u2615\ud83c\udf6b\u2744\ufe0f",
+    "types": [
+      "Food"
+    ],
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-12",
+    "end": null,
+    "startTime": "09:30",
+    "endTime": "12:15",
+    "price": 0,
+    "address": "1050 6th Ave, New York, NY 10018, USA",
+    "lat": 40.75316,
+    "lng": -73.985,
+    "locationName": "Angelina Paris New-York",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317618786/",
+    "rsvpCount": 27,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/7/e/5/1/highres_537332337.jpeg",
+    "thingsToKnow": "The not so fun rule on RSVPs",
+    "attendees": [
+      {
+        "name": "Anshika ",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/1/f/5/highres_323809653.jpeg"
+      },
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Debbie",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/7/a/4/highres_200966532.jpeg"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg"
+      },
+      {
+        "name": "SAM",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/5/8/2/highres_326630562.jpeg"
+      }
+    ],
+    "id": 221
+  },
+  {
+    "name": "Paper Tiger! \ud83d\udc6e\ud83e\udd35\ud83c\udfa5",
+    "types": [
+      "Film"
+    ],
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-08",
+    "end": null,
+    "startTime": "19:00",
+    "endTime": "21:30",
+    "price": 14,
+    "address": "18 W Houston St, New York, NY 10012, USA",
+    "lat": 40.72591,
+    "lng": -73.99717,
+    "locationName": "Angelika Film Center & Cafe - New York",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317688043/",
+    "rsvpCount": 3,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/b/e/1/3/highres_537408659.jpeg",
+    "thingsToKnow": "Ticket is $14.19 (with free membership)",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Tim",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/b/1/a/highres_325991034.jpeg"
+      },
+      {
+        "name": "Prakhar Agrawal",
+        "photo": "https://secure.meetupstatic.com/photos/member/8/6/3/1/highres_316594353.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$14"
+    ],
+    "id": 222
+  },
+  {
+    "name": "La Gradiva! With Q&A \ud83d\udcfd\ufe0f \ud83c\uddeb\ud83c\uddf7 \ud83c\uddee\ud83c\uddf9",
+    "types": [
+      "Theatre",
+      "Film"
+    ],
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-17",
+    "end": null,
+    "startTime": "18:10",
+    "endTime": "21:30",
+    "price": 21,
+    "address": "165 W 65th St, New York, NY 10023, USA",
+    "lat": 40.7739,
+    "lng": -73.98393,
+    "locationName": "Film at Lincoln Center - Walter Reade Theater",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317631312/",
+    "rsvpCount": 5,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/d/0/4/6/highres_537353318.jpeg",
+    "thingsToKnow": "Ticket is $21 or $16 with membership",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Alan",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/1/b/d/highres_316057309.jpeg"
+      },
+      {
+        "name": "Meghan G",
+        "photo": "https://secure.meetupstatic.com/photos/member/7/0/a/6/highres_326548838.jpeg"
+      },
+      {
+        "name": "Monisha Datta Trisha",
+        "photo": "https://secure.meetupstatic.com/photos/member/e/2/4/2/highres_324717922.jpeg"
+      },
+      {
+        "name": "Dana",
+        "photo": "https://secure.meetupstatic.com/photos/member/5/e/c/1/highres_295224257.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$21"
+    ],
+    "id": 223
+  },
+  {
+    "name": "Dune: Part Three! \ud83c\udfdc\ufe0f\u2600\ufe0f\ud83d\udc1b\ud83d\udc2d\ud83d\udca5",
+    "types": [
+      "Film"
+    ],
+    "region": "nyc",
+    "borough": "Manhattan",
+    "neighborhood": "Manhattan",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-18",
+    "end": null,
+    "startTime": "14:45",
+    "endTime": "18:00",
+    "price": 24,
+    "address": "234 W 42nd St, New York, NY 10036, USA",
+    "lat": 40.75674,
+    "lng": -73.989,
+    "locationName": "AMC Empire 25",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317687751/",
+    "rsvpCount": 10,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/b/d/0/b/highres_537408395.jpeg",
+    "thingsToKnow": "Ticket is $24.28 or included with AMC A-list",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Jackie",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/9/f/c/highres_317859420.jpeg"
+      },
+      {
+        "name": "Roberto Martinez",
+        "photo": "https://secure.meetupstatic.com/photos/member/4/4/c/9/highres_324377609.jpeg"
+      },
+      {
+        "name": "Yuqi Liang",
+        "photo": "https://secure.meetupstatic.com/photos/member/1/c/c/2/highres_324907362.jpeg"
+      },
+      {
+        "name": "William Yeung",
+        "photo": "https://secure.meetupstatic.com/photos/member/c/d/3/f/highres_326692543.jpeg"
+      }
+    ],
+    "priceDetail": [
+      "$24"
+    ],
+    "id": 224
+  },
+  {
+    "name": "Trip to Montreal! \ud83c\udf41\u26f0\ufe0f\u2603\ufe0f\ud83e\uddc0",
+    "types": [
+      "Field Trip"
+    ],
+    "region": "outside",
+    "borough": null,
+    "neighborhood": "Montreal, QC",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-19",
+    "end": "2026-12-24",
+    "startTime": "08:30",
+    "endTime": "21:00",
+    "price": 0,
+    "address": "Montreal, QC, Canada",
+    "lat": 45.50189,
+    "lng": -73.56739,
+    "locationName": "Montreal",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317659312/",
+    "rsvpCount": 5,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/5/e/3/2/highres_537384114.jpeg",
+    "thingsToKnow": "The not so fun rule on RSVPs",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg"
+      },
+      {
+        "name": "Anne L",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/3/4/6/highres_326317702.jpeg"
+      },
+      {
+        "name": "Andrei",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/7/9/highres_324354393.jpeg"
+      },
+      {
+        "name": "Yoko S",
+        "photo": "https://secure.meetupstatic.com/photos/member/a/0/d/0/highres_292901168.jpeg"
+      }
+    ],
+    "town": "Montreal, QC",
+    "id": 225
+  },
+  {
+    "name": "Trip to Quebec City! \ud83c\udde8\ud83c\udde6\ud83c\udfde\ufe0f\ud83d\udef7\ud83c\udf84",
+    "types": [
+      "Field Trip"
+    ],
+    "region": "outside",
+    "borough": null,
+    "neighborhood": "Qu\u00e9bec City, QC",
+    "transitLines": [],
+    "transitStation": null,
+    "start": "2026-12-21",
+    "end": "2026-12-24",
+    "startTime": "13:00",
+    "endTime": "11:00",
+    "price": 0,
+    "address": "Qu\u00e9bec City, QC, Canada",
+    "lat": 46.81308,
+    "lng": -71.20746,
+    "locationName": "Qu\u00e9bec City",
+    "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317659052/",
+    "rsvpCount": 4,
+    "spotsLeft": null,
+    "spotsLeftChecked": true,
+    "customImage": "https://secure.meetupstatic.com/photos/event/5/d/f/2/highres_537384050.jpeg",
+    "thingsToKnow": "The not so fun rule on RSVPs",
+    "attendees": [
+      {
+        "name": "Fouad Yared",
+        "photo": "https://secure.meetupstatic.com/photos/member/6/5/d/9/highres_323786073.jpeg"
+      },
+      {
+        "name": "Gabriela Giorgiana",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/0/0/d/highres_325868205.jpeg"
+      },
+      {
+        "name": "Anne L",
+        "photo": "https://secure.meetupstatic.com/photos/member/9/3/4/6/highres_326317702.jpeg"
+      },
+      {
+        "name": "Andrei",
+        "photo": "https://secure.meetupstatic.com/photos/member/d/4/7/9/highres_324354393.jpeg"
+      }
+    ],
+    "town": "Qu\u00e9bec City, QC",
+    "id": 226
   }
 ]
