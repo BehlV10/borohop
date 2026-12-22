@@ -10815,7 +10815,7 @@
     "lng": -73.96238,
     "locationName": "990 Washington Avenue",
     "rsvpUrl": "https://www.meetup.com/borough-hoppers/events/317515943/",
-    "rsvpCount": 9,
+    "rsvpCount": 8,
     "spotsLeft": null,
     "spotsLeftChecked": true,
     "customImage": "https://secure.meetupstatic.com/photos/event/a/2/2/4/highres_537221508.jpeg",
@@ -10834,12 +10834,12 @@
         "photo": "https://secure.meetupstatic.com/photos/member/b/5/2/a/highres_315646378.jpeg"
       },
       {
-        "name": "clari.domin",
-        "photo": "https://secure.meetupstatic.com/photos/member/2/9/d/highres_326220669.jpeg"
-      },
-      {
         "name": "Akshatha Hegde",
         "photo": "https://secure.meetupstatic.com/photos/member/d/0/c/highres_325143340.jpeg"
+      },
+      {
+        "name": "Paige Brauser",
+        "photo": "https://secure.meetupstatic.com/photos/member/2/9/1/8/highres_326050520.jpeg"
       }
     ],
     "priceDetail": [
